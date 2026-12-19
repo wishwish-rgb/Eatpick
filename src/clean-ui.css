@@ -1,0 +1,1725 @@
+/* Clear, lighter surfaces: keep the food art vivid and the controls direct. */
+body::before,
+.app-shell::before,
+.app-shell::after {
+  display: none !important;
+  content: none !important;
+  filter: none !important;
+}
+
+body,
+.app-shell {
+  background: var(--bg) !important;
+}
+
+.site-header {
+  background: var(--surface) !important;
+  box-shadow: 0 1px 0 var(--line) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 10px;
+  min-width: 0;
+}
+
+.account-menu {
+  right: 0;
+  left: auto;
+}
+
+.glass-panel,
+.filter-panel,
+.modal,
+.cooking-video-card,
+.recipe-guidance-card,
+.ingredients-panel,
+.steps-panel,
+.browse-card,
+.favorite-card,
+.week-day,
+.history-item,
+.planner-add,
+.site-header nav,
+.theme-menu,
+.account-menu {
+  opacity: 1 !important;
+  background: var(--surface) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 3px 14px rgba(34, 33, 30, 0.07) !important;
+}
+
+.glass-panel::before,
+.glass-panel::after,
+.filter-panel::before,
+.filter-panel::after,
+.browse-card::before,
+.browse-card::after,
+.result-card::before,
+.result-card::after,
+.favorite-card::before,
+.favorite-card::after,
+.cooking-video-card::before,
+.cooking-video-card::after {
+  display: none !important;
+  animation: none !important;
+}
+
+.workspace-chrome,
+.sidebar-section-label {
+  display: none !important;
+}
+
+.app-view-transition {
+  animation: crisp-page-in 170ms ease-out both !important;
+  filter: none !important;
+}
+
+.app-view-transition[data-motion="forward"],
+.app-view-transition[data-motion="backward"] {
+  animation: crisp-page-in 170ms ease-out both !important;
+}
+
+@keyframes crisp-page-in {
+  from {
+    opacity: 0.78;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.site-header nav .nav-active {
+  animation: none !important;
+}
+
+.browse-grid {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, 280px), 1fr)
+  ) !important;
+  gap: 16px !important;
+}
+
+.browse-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line) !important;
+  border-radius: 18px !important;
+  transition:
+    transform 150ms ease,
+    border-color 150ms ease !important;
+  animation: none !important;
+}
+
+.browse-card .food-photo {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: 4 / 3;
+  padding: 8px;
+  object-fit: contain !important;
+  object-position: center;
+  background: var(--surface-2);
+  image-rendering: auto;
+  transition: none !important;
+}
+
+.browse-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 7px 20px rgba(34, 33, 30, 0.09) !important;
+}
+
+.browse-card:hover .food-photo {
+  transform: none !important;
+}
+
+.browse-card-copy {
+  min-width: 0;
+  padding: 15px !important;
+}
+
+.browse-card-copy h2,
+.browse-card-copy > p {
+  overflow: visible !important;
+  overflow-wrap: anywhere;
+  text-overflow: clip !important;
+}
+
+.browse-card-copy > p {
+  display: -webkit-box;
+  min-height: 0 !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden !important;
+}
+
+.browse-card .menu-actions button {
+  min-width: 0;
+}
+
+.browse-categories button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.browse-results-heading {
+  flex-wrap: wrap;
+}
+
+.browse-results-heading > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cooking-video-card {
+  border: 1px solid var(--line) !important;
+  border-radius: 16px !important;
+}
+
+.cooking-video-search-row {
+  display: flex;
+  min-height: 64px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.cooking-video-search-row .cooking-video-search {
+  min-height: 30px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.cooking-video-search-row small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.cooking-video-empty {
+  display: none !important;
+}
+
+.account-switcher {
+  position: relative;
+  z-index: 80;
+  flex: 0 0 auto;
+}
+
+.account-details {
+  position: relative;
+}
+
+.account-details > summary {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.account-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.account-details[open] > summary {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.account-menu {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  display: grid;
+  width: 216px;
+  gap: 3px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.account-menu a {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  border-radius: 9px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.account-menu a:hover,
+.account-menu a:focus-visible {
+  background: var(--surface-2);
+}
+
+:root[data-theme="dark"] .site-header,
+:root[data-theme="dark"] .glass-panel,
+:root[data-theme="dark"] .filter-panel,
+:root[data-theme="dark"] .modal,
+:root[data-theme="dark"] .browse-card,
+:root[data-theme="dark"] .favorite-card,
+:root[data-theme="dark"] .cooking-video-card,
+:root[data-theme="dark"] .site-header nav,
+:root[data-theme="dark"] .theme-menu,
+:root[data-theme="dark"] .account-menu {
+  background: var(--surface) !important;
+}
+
+/* Let the food photograph continue under the glass instead of ending at a seam. */
+.in-panel-result {
+  position: relative !important;
+  isolation: isolate;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr) !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  width: 100%;
+  min-height: clamp(370px, 35vw, 520px) !important;
+  height: auto !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.76) !important;
+  border-radius: 28px !important;
+  background-color: #ead8c6 !important;
+  background-image: var(--result-image) !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  box-shadow:
+    0 24px 54px rgba(83, 54, 34, 0.17),
+    0 5px 15px rgba(83, 54, 34, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  animation: recommendation-card-arrive 820ms cubic-bezier(0.18, 0.92, 0.24, 1) both;
+}
+
+.in-panel-result::before,
+.in-panel-result::after {
+  display: none !important;
+  content: none !important;
+}
+
+.in-panel-result .result-art {
+  position: relative !important;
+  z-index: 0;
+  display: grid !important;
+  place-items: center !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 100% !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: rgba(49, 33, 23, 0.08) !important;
+  background-image:
+    linear-gradient(rgba(255, 249, 240, 0.08), rgba(74, 43, 25, 0.13)),
+    var(--result-image) !important;
+  background-position: center !important;
+  background-size: cover !important;
+  box-shadow: none !important;
+}
+
+.in-panel-result .result-art::after {
+  position: absolute;
+  z-index: 1;
+  inset: -2% -72px -2% auto;
+  width: 190px;
+  border-radius: 50% 0 0 50%;
+  background: linear-gradient(90deg, rgba(255, 251, 246, 0.06), rgba(255, 251, 246, 0.24) 38%, rgba(255, 251, 246, 0.42));
+  box-shadow: inset 8px 0 24px rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(30px) saturate(1.18);
+  -webkit-backdrop-filter: blur(30px) saturate(1.18);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.62) 19%, #000 66%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.62) 19%, #000 66%, transparent 100%);
+  content: "";
+  pointer-events: none;
+  animation: liquid-edge-arrive 880ms cubic-bezier(0.18, 0.88, 0.24, 1) 140ms both;
+}
+
+@keyframes liquid-edge-arrive {
+  0% { opacity: 0; transform: translate3d(14px, 0, 0) scaleX(0.92); }
+  68% { opacity: 1; transform: translate3d(-2px, 0, 0) scaleX(1.01); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scaleX(1); }
+}
+
+.in-panel-result .result-art .food-art {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: clamp(370px, 35vw, 520px) !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  filter: drop-shadow(0 16px 24px rgba(45, 31, 20, 0.18));
+  transform-origin: 48% 52%;
+  animation: recommendation-photo-arrive 980ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.in-panel-result:hover .result-art .food-art {
+  transform: scale(1.018) !important;
+}
+
+.in-panel-result .result-badge {
+  position: absolute !important;
+  top: 18px !important;
+  left: 18px !important;
+  z-index: 2;
+  border: 1px solid rgba(255, 255, 255, 0.72) !important;
+  background: rgba(255, 251, 245, 0.78) !important;
+  color: #4a3025 !important;
+  box-shadow: 0 5px 18px rgba(59, 40, 27, 0.12) !important;
+  backdrop-filter: blur(14px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2) !important;
+}
+
+.in-panel-result .result-copy {
+  position: relative !important;
+  z-index: 2;
+  align-self: stretch !important;
+  min-width: 0;
+  min-height: 100% !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  overflow: hidden;
+  margin-left: clamp(-56px, -3.4vw, -28px);
+  padding: clamp(26px, 3.3vw, 54px) clamp(26px, 3.3vw, 54px) clamp(26px, 3.3vw, 54px) clamp(66px, 6.6vw, 96px) !important;
+  border: 0 !important;
+  border-radius: 40px 27px 27px 40px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  isolation: isolate;
+}
+
+.in-panel-result .result-copy::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  border-left-color: transparent;
+  border-radius: inherit;
+  background: linear-gradient(
+    112deg,
+    rgba(255, 251, 246, 0.16) 0%,
+    rgba(255, 251, 246, 0.36) 19%,
+    rgba(255, 251, 246, 0.58) 43%,
+    rgba(255, 251, 246, 0.72) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.2),
+    -10px 0 30px rgba(255, 249, 239, 0.12);
+  backdrop-filter: blur(38px) saturate(1.2);
+  -webkit-backdrop-filter: blur(38px) saturate(1.2);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.42) 3%, #000 17%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.42) 3%, #000 17%);
+  content: "";
+  pointer-events: none;
+}
+
+.in-panel-result .result-copy::after {
+  position: absolute;
+  z-index: 2;
+  inset: -40% auto -40% -48%;
+  width: 28%;
+  transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  animation: glass-sheen-arrive 1.25s cubic-bezier(0.18, 0.82, 0.22, 1) 260ms both;
+}
+
+.in-panel-result .result-copy > * {
+  position: relative;
+  z-index: 1;
+  animation: recommendation-detail-arrive 620ms cubic-bezier(0.18, 0.88, 0.24, 1) both;
+}
+
+.in-panel-result .result-copy > :nth-child(1) { animation-delay: 70ms; }
+.in-panel-result .result-copy > :nth-child(2) { animation-delay: 115ms; }
+.in-panel-result .result-copy > :nth-child(3) { animation-delay: 160ms; }
+.in-panel-result .result-copy > :nth-child(4) { animation-delay: 205ms; }
+.in-panel-result .result-copy > :nth-child(5) { animation-delay: 245ms; }
+.in-panel-result .result-copy > :nth-child(6) { animation-delay: 285ms; }
+.in-panel-result .result-copy > :nth-child(7) { animation-delay: 330ms; }
+.in-panel-result .result-copy > :nth-child(8) { animation-delay: 375ms; }
+
+@keyframes recommendation-card-arrive {
+  0% { opacity: 0; transform: perspective(1200px) translate3d(0, 28px, -16px) scale(0.965); filter: blur(8px); }
+  62% { opacity: 1; transform: perspective(1200px) translate3d(0, -3px, 5px) scale(1.006); filter: blur(0); }
+  82% { transform: perspective(1200px) translate3d(0, 1px, 0) scale(0.998); }
+  100% { opacity: 1; transform: perspective(1200px) translate3d(0, 0, 0) scale(1); filter: blur(0); }
+}
+
+@keyframes recommendation-photo-arrive {
+  0% { opacity: 0; transform: translate3d(-20px, 8px, 0) scale(1.055); filter: blur(10px) drop-shadow(0 16px 24px rgba(45, 31, 20, 0.18)); }
+  58% { opacity: 1; transform: translate3d(3px, 0, 0) scale(0.992); filter: blur(0) drop-shadow(0 16px 24px rgba(45, 31, 20, 0.18)); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0) drop-shadow(0 16px 24px rgba(45, 31, 20, 0.18)); }
+}
+
+@keyframes recommendation-detail-arrive {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); filter: blur(4px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+
+@keyframes glass-sheen-arrive {
+  0% { left: -48%; opacity: 0; }
+  18% { opacity: 0.72; }
+  72% { opacity: 0.22; }
+  100% { left: 128%; opacity: 0; }
+}
+
+.in-panel-result .result-copy > h3 {
+  margin: 5px 0 10px !important;
+  font-size: clamp(34px, 4.2vw, 54px) !important;
+  line-height: 1.14 !important;
+  letter-spacing: -0.065em !important;
+}
+
+.in-panel-result .recommendation-description {
+  margin: 10px 0 8px !important;
+  font-size: clamp(15px, 1.2vw, 18px) !important;
+  line-height: 1.75 !important;
+}
+
+.in-panel-result .result-facts {
+  flex-wrap: wrap;
+  gap: 9px !important;
+}
+
+.in-panel-result .result-facts span {
+  background: rgba(255, 255, 255, 0.65) !important;
+}
+
+.in-panel-result .result-footer {
+  margin-top: 12px !important;
+}
+
+:root[data-theme="dark"] .in-panel-result {
+  background-color: #28231f !important;
+  background-image:
+    var(--result-image) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+:root[data-theme="dark"] .in-panel-result .result-copy {
+  background: transparent !important;
+}
+
+:root[data-theme="dark"] .in-panel-result .result-copy::before {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: linear-gradient(
+    112deg,
+    rgba(28, 29, 31, 0.24) 0%,
+    rgba(28, 29, 31, 0.5) 19%,
+    rgba(28, 29, 31, 0.7) 43%,
+    rgba(28, 29, 31, 0.8) 100%
+  );
+}
+
+:root[data-theme="dark"] .in-panel-result .result-facts span {
+  background: rgba(255, 255, 255, 0.09) !important;
+}
+
+@media (max-width: 760px) {
+  .in-panel-result {
+    grid-template-columns: minmax(0, 1fr) !important;
+    min-height: 0 !important;
+    background-position: center top !important;
+  }
+
+  .in-panel-result .result-art {
+    min-height: 0 !important;
+    height: auto !important;
+    aspect-ratio: 1.15 / 1;
+    background-position: center 42% !important;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .in-panel-result .result-art::after {
+    inset: auto -1% -48px -1%;
+    width: auto;
+    height: 112px;
+    border-radius: 45% 45% 0 0;
+    background: linear-gradient(180deg, rgba(255, 251, 246, 0.08), rgba(255, 251, 246, 0.42));
+    mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 38%, #000 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 38%, #000 100%);
+  }
+
+  .in-panel-result .result-art .food-art {
+    min-height: 0 !important;
+    height: 100% !important;
+    padding: 0 !important;
+  }
+
+  .in-panel-result .result-copy {
+    min-height: 0 !important;
+    margin-top: -32px;
+    margin-left: 0;
+    padding: 22px !important;
+    border: 0 !important;
+    border-radius: 28px 28px 0 0 !important;
+  }
+
+  .in-panel-result .result-copy::before {
+    border: 1px solid rgba(255, 255, 255, 0.54);
+    border-bottom: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 251, 246, 0.26), rgba(255, 251, 246, 0.66) 24%, rgba(255, 251, 246, 0.76));
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, #000 16%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, #000 16%);
+  }
+
+  :root[data-theme="dark"] .in-panel-result .result-copy::before {
+    background: linear-gradient(180deg, rgba(28, 29, 31, 0.32), rgba(28, 29, 31, 0.7) 24%, rgba(28, 29, 31, 0.82));
+  }
+
+  .in-panel-result .result-copy > h3 {
+    font-size: clamp(30px, 9vw, 42px) !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .in-panel-result .result-copy::before {
+    background: linear-gradient(112deg, rgba(255, 251, 246, 0.4), rgba(255, 251, 246, 0.62) 35%, rgba(255, 251, 246, 0.72)) !important;
+    backdrop-filter: blur(14px) saturate(1.08) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(1.08) !important;
+  }
+
+  :root[data-theme="dark"] .in-panel-result .result-copy::before {
+    background: linear-gradient(112deg, rgba(28, 29, 31, 0.45), rgba(28, 29, 31, 0.69) 35%, rgba(28, 29, 31, 0.8)) !important;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 760px) {
+  .header-inner {
+    grid-template-columns: minmax(0, 1fr) auto auto auto !important;
+    gap: 8px !important;
+  }
+
+  .site-header nav {
+    max-width: 100%;
+  }
+
+  .site-header nav button {
+    padding-inline: 8px !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .header-inner {
+    display: flex !important;
+    gap: 8px !important;
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+
+  .theme-switcher {
+    margin-left: 0 !important;
+  }
+
+  .account-menu {
+    position: fixed;
+    top: 70px;
+    right: 12px;
+  }
+
+  .browse-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .browse-card .food-photo {
+    aspect-ratio: 1 / 1;
+    padding: 5px;
+  }
+
+  .browse-card-copy {
+    padding: 12px !important;
+  }
+
+  .browse-card-copy h2 {
+    font-size: 17px !important;
+    line-height: 1.25;
+  }
+
+  .browse-facts {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .browse-card .menu-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 360px) {
+  .browse-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-view-transition {
+    animation: none !important;
+  }
+
+  .in-panel-result,
+  .in-panel-result .result-art .food-art,
+  .in-panel-result .result-art::after,
+  .in-panel-result .result-copy > *,
+  .in-panel-result .result-copy::after {
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* The dining table stays present behind the app; panels provide the contrast. */
+html,
+:root[data-theme="dark"] {
+  background: transparent !important;
+}
+
+body {
+  min-height: 100%;
+  background-color: #eee2d2 !important;
+  background-image:
+    linear-gradient(rgba(247, 240, 229, 0.16), rgba(247, 240, 229, 0.16)),
+    url("/images/food/hanipick-dining-backdrop.webp") !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+}
+
+.app-shell {
+  background: transparent !important;
+}
+
+:root[data-theme="dark"] body {
+  background-color: #171716 !important;
+  background-image:
+    linear-gradient(rgba(19, 19, 19, 0.7), rgba(19, 19, 13, 0.76)),
+    url("/images/food/hanipick-dining-backdrop.webp") !important;
+}
+
+/* Let the editor use its content height instead of creating a nested scroller. */
+@media (min-width: 761px) {
+  .app-shell > main:has(.pick-section) .filter-panel:not(.has-recommendation) {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    flex: 0 0 auto !important;
+    padding: clamp(14px, 1.6vw, 22px) clamp(16px, 2vw, 30px) !important;
+  }
+
+  .app-shell > main:has(.pick-section) .filter-editor {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    flex: 0 1 auto !important;
+    align-content: start !important;
+    grid-template-rows: auto auto auto auto !important;
+    row-gap: clamp(8px, 1.05vh, 13px) !important;
+  }
+}
+
+@media (min-width: 761px) and (max-height: 940px) {
+  .app-shell > main:has(.pick-section) .pick-section > .section-intro {
+    margin-bottom: 8px !important;
+  }
+
+  .app-shell > main:has(.pick-section) .filter-panel:not(.has-recommendation) {
+    padding-block: 12px !important;
+  }
+
+  .app-shell > main:has(.pick-section) .filter-editor {
+    row-gap: 7px !important;
+  }
+
+  .app-shell > main:has(.pick-section) .filter-editor .filter-group:nth-child(5),
+  .app-shell > main:has(.pick-section) .filter-editor .filter-group:nth-child(7) {
+    padding-block: 9px !important;
+  }
+}
+
+/* One continuous food card, with the photo revealed by a single moving glass sheet. */
+.browse-grid {
+  align-items: stretch;
+  gap: clamp(14px, 1.5vw, 22px) !important;
+}
+
+.browse-card {
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 255, 255, 0.72) !important;
+  border-radius: 24px !important;
+  background: color-mix(in srgb, var(--surface) 78%, transparent) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    0 2px 4px rgba(70, 49, 33, 0.04),
+    0 13px 28px rgba(70, 49, 33, 0.1) !important;
+  transform-style: preserve-3d;
+  transition:
+    transform 680ms cubic-bezier(0.18, 0.92, 0.24, 1),
+    box-shadow 680ms cubic-bezier(0.18, 0.92, 0.24, 1),
+    border-color 420ms ease !important;
+}
+
+.browse-card:hover {
+  transform: perspective(1200px) translate3d(0, -5px, 12px) rotateX(0.7deg) !important;
+  border-color: rgba(255, 255, 255, 0.96) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 5px 10px rgba(70, 49, 33, 0.05),
+    0 25px 48px rgba(70, 49, 33, 0.18) !important;
+}
+
+.browse-card-art {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  isolation: isolate;
+  background: color-mix(in srgb, var(--surface-2) 72%, transparent);
+}
+
+.browse-card .food-photo {
+  display: block;
+  width: 100%;
+  height: 100% !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  object-position: center;
+  background: transparent !important;
+  transform: scale(0.965);
+  transition: transform 900ms cubic-bezier(0.18, 0.9, 0.24, 1) !important;
+}
+
+.browse-card:hover .food-photo {
+  transform: scale(1.012) !important;
+}
+
+.browse-card-glass {
+  position: absolute;
+  z-index: 1;
+  inset: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 18px;
+  background:
+    linear-gradient(142deg, rgba(255, 255, 255, 0.42), rgba(255, 249, 240, 0.2) 48%, rgba(255, 255, 255, 0.32)),
+    rgba(242, 231, 216, 0.16);
+  color: color-mix(in srgb, var(--text) 85%, #614a3d);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 1px 0 0 rgba(255, 255, 255, 0.52),
+    inset 0 -1px 0 rgba(95, 70, 48, 0.08),
+    0 10px 26px rgba(52, 37, 25, 0.12),
+    0 2px 6px rgba(52, 37, 25, 0.08);
+  backdrop-filter: blur(22px) saturate(1.35);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  cursor: pointer;
+  transform: perspective(1000px) translate3d(0, 0, 30px);
+  transform-origin: center;
+  transition:
+    transform 820ms cubic-bezier(0.18, 1.12, 0.28, 1),
+    opacity 520ms ease,
+    border-radius 720ms cubic-bezier(0.18, 1, 0.24, 1),
+    box-shadow 600ms ease;
+  will-change: transform;
+}
+
+.browse-card-glass::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(116deg, rgba(255, 255, 255, 0.38), transparent 31% 70%, rgba(255, 255, 255, 0.16)),
+    radial-gradient(ellipse 60% 22% at 50% 0%, rgba(255, 255, 255, 0.5), transparent 100%);
+  content: "";
+  pointer-events: none;
+}
+
+.browse-card-glass > * {
+  position: relative;
+  z-index: 1;
+}
+
+.browse-glass-mark {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.84), 0 2px 8px rgba(52, 37, 25, 0.08);
+}
+
+.browse-card-glass:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 78%, white);
+  outline-offset: -5px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .browse-card-art:hover .browse-card-glass {
+    opacity: 0.04;
+    border-radius: 26px;
+    box-shadow: 0 20px 38px rgba(52, 37, 25, 0.04);
+    transform: perspective(1000px) translate3d(108%, -2%, 54px) rotateY(13deg) scale(0.985);
+    pointer-events: none;
+  }
+}
+
+.browse-card.is-photo-revealed .browse-card-glass {
+  opacity: 0.04;
+  transform: perspective(1000px) translate3d(108%, -2%, 54px) rotateY(13deg) scale(0.985);
+  pointer-events: none;
+}
+
+.browse-card-copy {
+  padding: 17px 18px 18px !important;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+}
+
+.browse-card-copy .menu-actions button {
+  min-height: 42px;
+  border-radius: 13px;
+  transition:
+    transform 240ms cubic-bezier(0.2, 0.9, 0.3, 1.3),
+    background-color 280ms ease,
+    box-shadow 280ms ease !important;
+}
+
+.browse-card-copy .menu-actions button:active {
+  transform: scale(0.965) !important;
+}
+
+:root[data-theme="dark"] .browse-card {
+  border-color: rgba(255, 255, 255, 0.17) !important;
+  background: rgba(34, 34, 33, 0.84) !important;
+}
+
+:root[data-theme="dark"] .browse-card-glass {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: linear-gradient(142deg, rgba(39, 40, 39, 0.42), rgba(23, 24, 23, 0.22) 48%, rgba(38, 39, 38, 0.34));
+  color: #fffaf3;
+}
+
+:root[data-theme="dark"] .browse-card-copy {
+  background: rgba(34, 34, 33, 0.9);
+}
+
+/* A continuous seam and raised edge make the recommendation pane read as one sheet. */
+.in-panel-result {
+  isolation: isolate;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 3px 8px rgba(47, 34, 25, 0.07),
+    0 24px 52px rgba(47, 34, 25, 0.17) !important;
+  transition:
+    transform 720ms cubic-bezier(0.18, 0.92, 0.24, 1),
+    box-shadow 720ms cubic-bezier(0.18, 0.92, 0.24, 1) !important;
+}
+
+.in-panel-result .result-copy {
+  transform: translateZ(22px);
+  transform-style: preserve-3d;
+}
+
+.in-panel-result .result-copy::before {
+  border-top-color: rgba(255, 255, 255, 0.83);
+  border-right-color: rgba(255, 255, 255, 0.74);
+  border-bottom-color: rgba(255, 255, 255, 0.66);
+  background: linear-gradient(
+    112deg,
+    rgba(255, 250, 242, 0.2) 0%,
+    rgba(255, 250, 242, 0.43) 18%,
+    rgba(255, 250, 242, 0.62) 46%,
+    rgba(255, 250, 242, 0.73) 100%
+  );
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    inset 1px 0 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(99, 64, 42, 0.08),
+    -9px 0 28px rgba(255, 249, 239, 0.18),
+    0 13px 32px rgba(64, 45, 31, 0.14);
+  backdrop-filter: blur(30px) saturate(1.3);
+  -webkit-backdrop-filter: blur(30px) saturate(1.3);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.38) 3%, #000 15%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.38) 3%, #000 15%);
+  transition:
+    transform 820ms cubic-bezier(0.18, 1.12, 0.28, 1),
+    box-shadow 600ms ease,
+    background-color 420ms ease;
+}
+
+.in-panel-result:hover .result-copy::before {
+  transform: translate3d(32px, -3px, 18px) rotateY(-1deg);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 1px 0 0 rgba(255, 255, 255, 0.5),
+    0 19px 38px rgba(64, 45, 31, 0.18);
+}
+
+:root[data-theme="dark"] .in-panel-result .result-copy::before {
+  border-color: rgba(255, 255, 255, 0.23);
+  background: linear-gradient(112deg, rgba(30, 31, 32, 0.36), rgba(30, 31, 32, 0.62) 40%, rgba(30, 31, 32, 0.78));
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.31),
+    0 15px 34px rgba(0, 0, 0, 0.26);
+}
+
+/* Restore the springy tab change that the previous readability override removed. */
+.app-view-transition[data-motion="forward"] {
+  animation: app-tab-enter-forward 480ms cubic-bezier(0.18, 0.92, 0.24, 1) both !important;
+}
+
+.app-view-transition[data-motion="backward"] {
+  animation: app-tab-enter-backward 480ms cubic-bezier(0.18, 0.92, 0.24, 1) both !important;
+}
+
+.site-header nav .nav-active {
+  animation: none !important;
+  transition:
+    color 260ms ease,
+    background-color 360ms cubic-bezier(0.18, 0.92, 0.24, 1),
+    box-shadow 360ms ease !important;
+}
+
+@media (max-width: 760px) {
+  body {
+    background-attachment: scroll !important;
+    background-position: center top !important;
+    background-size: auto 100svh !important;
+  }
+
+  .browse-card-art {
+    aspect-ratio: 1 / 1;
+  }
+
+  .browse-card-glass {
+    inset: 5px;
+    border-radius: 15px;
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .browse-glass-mark {
+    width: 29px;
+    height: 29px;
+  }
+
+  .browse-card.is-photo-revealed .browse-card-glass {
+    transform: translate3d(112%, -2%, 30px) rotateY(10deg);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .browse-card-glass {
+    background: rgba(255, 250, 242, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-view-transition[data-motion="forward"],
+  .app-view-transition[data-motion="backward"] {
+    animation: none !important;
+  }
+
+  .browse-card,
+  .browse-card .food-photo,
+  .browse-card-glass,
+  .in-panel-result,
+  .in-panel-result .result-copy::before {
+    transition-duration: 1ms !important;
+  }
+}
+
+/* One continuous, warm glass sheet conceals the whole photo and slides aside. */
+.browse-card-art {
+  border-radius: 23px 23px 0 0;
+  background: #e6d9c8;
+}
+
+.browse-card .food-photo {
+  transform: scale(1) !important;
+  transition: transform 980ms cubic-bezier(0.22, 0.72, 0.18, 1) !important;
+}
+
+.browse-card-art:hover .food-photo,
+.browse-card.is-photo-revealed .food-photo {
+  transform: scale(1.018) !important;
+}
+
+.browse-card-glass {
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 90% 70% at 4% 0%, rgba(255, 255, 255, 0.58), transparent 74%),
+    linear-gradient(128deg, rgba(255, 252, 246, 0.66), rgba(251, 245, 235, 0.72) 48%, rgba(238, 226, 210, 0.68));
+  color: #352b23;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 1px 0 0 rgba(255, 255, 255, 0.7),
+    inset -1px 0 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(119, 88, 58, 0.12),
+    0 10px 25px rgba(53, 38, 25, 0.12);
+  backdrop-filter: blur(38px) saturate(1.14) brightness(1.08);
+  -webkit-backdrop-filter: blur(38px) saturate(1.14) brightness(1.08);
+  opacity: 1;
+  transform: translate3d(0, 0, 8px);
+  transition:
+    transform 820ms cubic-bezier(0.2, 0.82, 0.22, 1),
+    box-shadow 620ms cubic-bezier(0.2, 0.82, 0.22, 1);
+  will-change: transform;
+}
+
+.browse-card-glass::before {
+  z-index: 0;
+  background:
+    linear-gradient(116deg, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0.12) 22%, transparent 48% 68%, rgba(255, 255, 255, 0.18)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 38% 78%, rgba(124, 89, 56, 0.08));
+  pointer-events: none;
+}
+
+.browse-card-glass::after {
+  position: absolute;
+  z-index: 0;
+  inset: 1px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+
+.browse-card-glass > * {
+  z-index: 1;
+}
+
+.browse-card-glass > span:last-child {
+  font-size: 15px;
+  letter-spacing: -0.03em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.browse-card.is-photo-revealed .browse-card-glass {
+  transform: translate3d(calc(100% + 6px), 0, 18px);
+  box-shadow: 0 18px 32px rgba(52, 37, 25, 0.18);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .browse-card-art:hover .browse-card-glass {
+    transform: translate3d(calc(100% + 6px), 0, 18px);
+    box-shadow: 0 18px 32px rgba(52, 37, 25, 0.18);
+    pointer-events: none;
+  }
+}
+
+.browse-card-glass-close {
+  position: absolute;
+  z-index: 3;
+  right: 13px;
+  bottom: 13px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 50%;
+  background: rgba(255, 251, 244, 0.9);
+  color: #302820;
+  box-shadow: 0 6px 18px rgba(40, 30, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(20px) saturate(1.1);
+  -webkit-backdrop-filter: blur(20px) saturate(1.1);
+  opacity: 0;
+  transform: translateY(5px) scale(0.94);
+  transition:
+    opacity 260ms ease,
+    transform 420ms cubic-bezier(0.2, 0.82, 0.22, 1);
+  pointer-events: none;
+}
+
+.browse-card.is-photo-revealed .browse-card-glass-close {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.browse-card-glass-close:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 72%, white);
+  outline-offset: 3px;
+}
+
+:root[data-theme="dark"] .browse-card-art {
+  background: #211d19;
+}
+
+:root[data-theme="dark"] .browse-card-glass {
+  border-color: rgba(255, 255, 255, 0.48);
+  background:
+    radial-gradient(ellipse 90% 70% at 4% 0%, rgba(255, 255, 255, 0.22), transparent 74%),
+    linear-gradient(128deg, rgba(48, 43, 38, 0.72), rgba(37, 34, 31, 0.78) 52%, rgba(29, 27, 25, 0.76));
+  color: #fffaf3;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 12px 26px rgba(0, 0, 0, 0.32);
+}
+
+:root[data-theme="dark"] .browse-card-glass-close {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(34, 34, 33, 0.84);
+  color: #fffaf3;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .browse-card-glass {
+    background:
+      radial-gradient(ellipse 90% 70% at 4% 0%, rgba(255, 255, 255, 0.56), transparent 74%),
+      linear-gradient(128deg, rgba(255, 252, 246, 0.76), rgba(251, 245, 235, 0.8) 48%, rgba(238, 226, 210, 0.76));
+    backdrop-filter: blur(36px) saturate(1.08) brightness(1.06);
+    -webkit-backdrop-filter: blur(36px) saturate(1.08) brightness(1.06);
+  }
+
+  :root[data-theme="dark"] .browse-card-glass {
+    background:
+      radial-gradient(ellipse 90% 70% at 4% 0%, rgba(255, 255, 255, 0.2), transparent 74%),
+      linear-gradient(128deg, rgba(48, 43, 38, 0.82), rgba(29, 27, 25, 0.86));
+  }
+}
+
+/* Condition editing uses page scroll, never a nested scroll pane. */
+.app-shell > main .pick-section,
+.app-shell > main .filter-panel:not(.has-recommendation),
+.app-shell > main .filter-editor {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  overscroll-behavior: auto !important;
+}
+
+@media (max-width: 520px) {
+  .browse-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+
+  .browse-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .browse-card-art {
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 4 / 3 !important;
+  }
+
+  .browse-card .food-photo {
+    height: 100% !important;
+    padding: 0 !important;
+    object-fit: contain !important;
+  }
+
+  .browse-card-copy {
+    min-width: 0;
+    padding: 15px 16px 16px !important;
+  }
+
+  .browse-card-copy h2 {
+    font-size: 19px !important;
+  }
+
+  .browse-card .menu-actions {
+    display: flex !important;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .browse-card .menu-actions button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .browse-card-glass,
+  .browse-card-glass-close,
+  .browse-card .food-photo {
+    transition-duration: 1ms !important;
+  }
+}
+
+/* Browse uses the same generous, photo-led split card as today's pick. */
+.browse-grid {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 560px), 1fr)
+  ) !important;
+  align-items: stretch;
+  gap: clamp(16px, 1.8vw, 24px) !important;
+}
+
+.browse-card {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  min-height: 0 !important;
+  aspect-ratio: 2 / 1;
+  overflow: hidden !important;
+  border-radius: 26px !important;
+  background-color: #ead9c7 !important;
+  background-position: center !important;
+  background-size: cover !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 12px 30px rgba(62, 43, 28, 0.12),
+    0 3px 8px rgba(62, 43, 28, 0.06) !important;
+  transition:
+    transform 560ms cubic-bezier(0.2, 0.82, 0.22, 1),
+    box-shadow 560ms cubic-bezier(0.2, 0.82, 0.22, 1),
+    border-color 360ms ease !important;
+}
+
+.browse-card:hover {
+  transform: translate3d(0, -3px, 0) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 22px 42px rgba(62, 43, 28, 0.17),
+    0 5px 12px rgba(62, 43, 28, 0.08) !important;
+}
+
+.browse-card-art {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100% !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  overflow: visible;
+  border-radius: 25px 0 0 25px;
+  background: rgba(240, 225, 205, 0.34);
+}
+
+.browse-card .food-photo {
+  display: block;
+  width: 100%;
+  height: 100% !important;
+  padding: clamp(12px, 2vw, 24px) !important;
+  border-radius: 25px 0 0 25px;
+  object-fit: contain !important;
+  object-position: center;
+  background: transparent !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.browse-card-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(18px, 2.3vw, 32px) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.36);
+  background:
+    linear-gradient(142deg, rgba(255, 252, 247, 0.72), rgba(251, 246, 238, 0.64) 52%, rgba(245, 236, 223, 0.72));
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(34px) saturate(1.22);
+  -webkit-backdrop-filter: blur(34px) saturate(1.22);
+}
+
+.browse-card-copy .eyebrow {
+  margin-bottom: 3px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.browse-card-copy h2 {
+  margin: 4px 0 8px !important;
+  font-size: clamp(20px, 2vw, 27px) !important;
+  line-height: 1.2;
+  letter-spacing: -0.055em;
+}
+
+.browse-card-copy > p {
+  display: -webkit-box;
+  min-height: 0 !important;
+  margin: 0 0 11px !important;
+  overflow: hidden !important;
+  color: color-mix(in srgb, var(--ink) 72%, var(--muted));
+  font-size: 12px;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.browse-facts {
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  margin-bottom: 10px;
+  font-size: 11px;
+}
+
+.browse-card .menu-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 7px;
+  margin-top: 3px;
+}
+
+.browse-card .menu-actions button {
+  min-width: 0;
+  min-height: 40px;
+  padding-inline: 8px;
+  border-radius: 13px;
+  font-size: 10px;
+  white-space: nowrap;
+  transition:
+    transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.25),
+    background-color 260ms ease,
+    box-shadow 260ms ease !important;
+}
+
+.browse-card .menu-actions button:active {
+  transform: scale(0.96) !important;
+}
+
+.browse-card-glass {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  border-radius: 25px 0 0 25px;
+  background:
+    radial-gradient(ellipse 85% 45% at 15% 0%, rgba(255, 255, 255, 0.68), transparent 76%),
+    linear-gradient(138deg, rgba(255, 250, 240, 0.94), rgba(250, 239, 222, 0.91) 48%, rgba(242, 224, 201, 0.93));
+  color: #342b23;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 1px 0 0 rgba(255, 255, 255, 0.72),
+    inset 0 -1px 0 rgba(111, 79, 51, 0.1),
+    0 10px 24px rgba(53, 38, 25, 0.13);
+  backdrop-filter: blur(38px) saturate(1.14) brightness(1.08);
+  -webkit-backdrop-filter: blur(38px) saturate(1.14) brightness(1.08);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  cursor: pointer;
+  opacity: 1;
+  transform: translate3d(0, 0, 14px);
+  transform-origin: center;
+  transition:
+    transform 1040ms cubic-bezier(0.2, 0.88, 0.2, 1),
+    opacity 760ms ease,
+    box-shadow 700ms ease;
+  will-change: transform;
+}
+
+.browse-card-glass::before {
+  z-index: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(116deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.16) 26%, transparent 50% 72%, rgba(255, 255, 255, 0.22)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 36% 78%, rgba(114, 81, 49, 0.07));
+}
+
+.browse-card-glass > * {
+  position: relative;
+  z-index: 1;
+}
+
+.browse-card-glass:hover {
+  filter: brightness(1.015);
+}
+
+.browse-card.is-photo-revealed .browse-card-glass,
+.browse-card-art:hover .browse-card-glass {
+  opacity: 0.98;
+  transform: translate3d(calc(200% + 12px), 0, 24px);
+  box-shadow: 0 18px 32px rgba(52, 37, 25, 0.17);
+  pointer-events: none;
+}
+
+.browse-card-glass:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 78%, white);
+  outline-offset: -5px;
+}
+
+.browse-card-glass-close {
+  position: absolute;
+  z-index: 3;
+  right: 14px;
+  bottom: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 251, 244, 0.9);
+  box-shadow:
+    0 6px 18px rgba(40, 30, 22, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+}
+
+:root[data-theme="dark"] .browse-card {
+  border-color: rgba(255, 255, 255, 0.26) !important;
+  background-color: #28211d !important;
+}
+
+:root[data-theme="dark"] .browse-card-copy {
+  border-left-color: rgba(255, 255, 255, 0.22);
+  background: linear-gradient(142deg, rgba(38, 36, 34, 0.94), rgba(30, 29, 28, 0.9));
+  color: #fffaf3;
+}
+
+:root[data-theme="dark"] .browse-card-copy > p {
+  color: rgba(255, 250, 243, 0.75);
+}
+
+:root[data-theme="dark"] .browse-card-glass {
+  border-color: rgba(255, 255, 255, 0.52);
+  background:
+    radial-gradient(ellipse 85% 45% at 15% 0%, rgba(255, 255, 255, 0.26), transparent 76%),
+    linear-gradient(138deg, rgba(47, 43, 39, 0.96), rgba(37, 34, 31, 0.94) 48%, rgba(29, 27, 25, 0.96));
+  color: #fffaf3;
+}
+
+/* Purpose-made table photographs stay composed behind the app at each viewport ratio. */
+body {
+  background-color: #efe2d1 !important;
+  background-image: none !important;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+body::before {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  content: "" !important;
+  pointer-events: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+  animation: none !important;
+  background:
+    linear-gradient(rgba(248, 239, 227, 0.035), rgba(248, 239, 227, 0.035)),
+    url("/images/food/backgrounds/hanipick-bg-wide.webp") center / cover no-repeat !important;
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  body::before {
+    background:
+      linear-gradient(rgba(248, 239, 227, 0.035), rgba(248, 239, 227, 0.035)),
+      url("/images/food/backgrounds/hanipick-bg-tablet.webp") center / cover no-repeat !important;
+  }
+}
+
+@media (max-width: 700px) {
+  body::before {
+    background:
+      linear-gradient(rgba(248, 239, 227, 0.035), rgba(248, 239, 227, 0.035)),
+      url("/images/food/backgrounds/hanipick-bg-mobile.webp") center top / cover no-repeat !important;
+  }
+
+  .browse-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 13px !important;
+  }
+
+  .browse-card {
+    min-height: 0 !important;
+    aspect-ratio: 1.68 / 1;
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr) !important;
+    border-radius: 21px !important;
+  }
+
+  .browse-card-art,
+  .browse-card .food-photo {
+    border-radius: 20px 0 0 20px;
+  }
+
+  .browse-card .food-photo {
+    padding: 8px !important;
+  }
+
+  .browse-card-copy {
+    padding: 12px 13px !important;
+  }
+
+  .browse-card-copy .eyebrow {
+    margin-bottom: 0;
+    font-size: 10px;
+  }
+
+  .browse-card-copy h2 {
+    margin: 3px 0 5px !important;
+    font-size: 18px !important;
+  }
+
+  .browse-card-copy > p {
+    margin-bottom: 7px !important;
+    font-size: 11px;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .browse-facts {
+    gap: 5px 9px;
+    margin-bottom: 7px;
+    font-size: 10px;
+  }
+
+  .browse-card .menu-actions {
+    gap: 5px;
+    margin-top: 1px;
+  }
+
+  .browse-card .menu-actions button {
+    min-height: 38px;
+    padding-inline: 4px;
+    font-size: 0;
+  }
+
+  .browse-card .menu-actions button svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .browse-card-glass {
+    border-radius: 20px 0 0 20px;
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 1101px) and (max-aspect-ratio: 3 / 2) {
+  body::before {
+    background:
+      linear-gradient(rgba(248, 239, 227, 0.035), rgba(248, 239, 227, 0.035)),
+      url("/images/food/backgrounds/hanipick-bg-tablet.webp") center / cover no-repeat !important;
+  }
+}
+
+@media (min-width: 701px) and (max-aspect-ratio: 0.85) {
+  body::before {
+    background:
+      linear-gradient(rgba(248, 239, 227, 0.035), rgba(248, 239, 227, 0.035)),
+      url("/images/food/backgrounds/hanipick-bg-mobile.webp") center top / cover no-repeat !important;
+  }
+}
+
+:root[data-theme="dark"] body {
+  background-color: #171716 !important;
+}
+
+:root[data-theme="dark"] body::before {
+  background:
+    linear-gradient(rgba(20, 19, 18, 0.68), rgba(20, 19, 18, 0.73)),
+    url("/images/food/backgrounds/hanipick-bg-wide.webp") center / cover no-repeat !important;
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  :root[data-theme="dark"] body::before {
+    background:
+      linear-gradient(rgba(20, 19, 18, 0.68), rgba(20, 19, 18, 0.73)),
+      url("/images/food/backgrounds/hanipick-bg-tablet.webp") center / cover no-repeat !important;
+  }
+}
+
+@media (max-width: 700px) {
+  :root[data-theme="dark"] body::before {
+    background:
+      linear-gradient(rgba(20, 19, 18, 0.7), rgba(20, 19, 18, 0.75)),
+      url("/images/food/backgrounds/hanipick-bg-mobile.webp") center top / cover no-repeat !important;
+  }
+}
+
+@media (min-width: 1101px) and (max-aspect-ratio: 3 / 2) {
+  :root[data-theme="dark"] body::before {
+    background:
+      linear-gradient(rgba(20, 19, 18, 0.68), rgba(20, 19, 18, 0.73)),
+      url("/images/food/backgrounds/hanipick-bg-tablet.webp") center / cover no-repeat !important;
+  }
+}
+
+@media (min-width: 701px) and (max-aspect-ratio: 0.85) {
+  :root[data-theme="dark"] body::before {
+    background:
+      linear-gradient(rgba(20, 19, 18, 0.7), rgba(20, 19, 18, 0.75)),
+      url("/images/food/backgrounds/hanipick-bg-mobile.webp") center top / cover no-repeat !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .browse-card,
+  .browse-card-glass,
+  .browse-card-glass-close {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}

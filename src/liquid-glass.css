@@ -1,0 +1,592 @@
+/* 잇픽의 유리 표면: 배경은 부드럽게, 글자와 조작부는 또렷하게 유지합니다. */
+@property --liquid-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 16%;
+}
+
+@property --liquid-y {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+.app-shell {
+  background:
+    radial-gradient(
+      ellipse 45rem 32rem at 4% 10%,
+      rgba(255, 187, 148, 0.3),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 48rem 34rem at 92% 36%,
+      rgba(178, 207, 255, 0.23),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 38rem 28rem at 46% 88%,
+      rgba(199, 226, 200, 0.24),
+      transparent 72%
+    ),
+    var(--bg);
+  background-size:
+    116% 116%,
+    116% 116%,
+    116% 116%,
+    auto;
+  animation: hanipick-ambient 15s ease-in-out infinite alternate;
+}
+
+.site-header,
+.filter-panel,
+.glass-panel,
+.result-card,
+.browse-card,
+.favorite-card,
+.week-day,
+.history-item,
+.planner-add,
+.modal,
+.cooking-video-card,
+.recipe-guidance-card,
+.ingredients-panel,
+.steps-panel {
+  isolation: isolate;
+  border-color: rgba(255, 255, 255, 0.66);
+  background-color: color-mix(in srgb, var(--surface) 78%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 1px 0 0 rgba(255, 255, 255, 0.44),
+    inset 0 -1px 0 rgba(80, 69, 54, 0.045),
+    0 18px 52px rgba(58, 54, 45, 0.075),
+    0 2px 8px rgba(58, 54, 45, 0.035);
+  backdrop-filter: blur(26px) saturate(168%);
+  -webkit-backdrop-filter: blur(26px) saturate(168%);
+  transition:
+    border-color 360ms ease,
+    box-shadow 460ms cubic-bezier(0.22, 0.8, 0.22, 1),
+    background-color 360ms ease,
+    transform 460ms cubic-bezier(0.22, 0.8, 0.22, 1),
+    --liquid-x 190ms cubic-bezier(0.22, 0.8, 0.22, 1),
+    --liquid-y 190ms cubic-bezier(0.22, 0.8, 0.22, 1);
+}
+
+.filter-panel,
+.glass-panel,
+.result-card,
+.browse-card,
+.favorite-card,
+.week-day,
+.history-item,
+.planner-add,
+.modal,
+.cooking-video-card,
+.recipe-guidance-card,
+.ingredients-panel,
+.steps-panel {
+  position: relative;
+}
+
+.site-header::before,
+.filter-panel::before,
+.glass-panel::before,
+.result-card::before,
+.browse-card::before,
+.favorite-card::before,
+.week-day::before,
+.history-item::before,
+.planner-add::before,
+.modal::before,
+.cooking-video-card::before,
+.recipe-guidance-card::before,
+.ingredients-panel::before,
+.steps-panel::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      ellipse 62% 88% at var(--liquid-x, 16%) var(--liquid-y, 0%),
+      rgba(255, 255, 255, 0.64),
+      rgba(255, 255, 255, 0.18) 31%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 48% 32% at 92% 0%,
+      rgba(255, 245, 226, 0.42),
+      transparent 78%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.27),
+      transparent 42%,
+      rgba(255, 255, 255, 0.09)
+    );
+  content: "";
+  opacity: 0.58;
+  pointer-events: none;
+  transition: opacity 450ms ease;
+}
+
+.site-header::after,
+.site-header::after,
+.filter-panel::after,
+.glass-panel::after,
+.result-card::after,
+.browse-card::after,
+.favorite-card::after,
+.week-day::after,
+.history-item::after,
+.planner-add::after,
+.modal::after,
+.cooking-video-card::after,
+.recipe-guidance-card::after,
+.ingredients-panel::after,
+.steps-panel::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  border-radius: inherit;
+  background: linear-gradient(
+    112deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.56) 39%,
+    rgba(255, 255, 255, 0.12) 48%,
+    transparent 64%
+  );
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.filter-panel::before,
+.glass-panel::before {
+  display: block;
+}
+
+.filter-panel::after,
+.glass-panel::after,
+.result-card::after,
+.browse-card::after,
+.favorite-card::after,
+.cooking-video-card::after {
+  animation: glass-sheen-breathe 7.5s ease-in-out infinite;
+}
+
+.site-header > *,
+.filter-panel > *,
+.glass-panel > *,
+.result-card > *,
+.browse-card > *,
+.favorite-card > *,
+.week-day > *,
+.history-item > *,
+.planner-add > *,
+.modal > *,
+.cooking-video-card > *,
+.recipe-guidance-card > *,
+.ingredients-panel > *,
+.steps-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.modal > .modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.site-header {
+  border-bottom-color: rgba(255, 255, 255, 0.72);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.72),
+      rgba(255, 255, 255, 0.32)
+    ),
+    color-mix(in srgb, var(--surface) 68%, transparent);
+  box-shadow:
+    inset -1px 0 0 rgba(255, 255, 255, 0.8),
+    8px 0 42px rgba(60, 52, 45, 0.075),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(34px) saturate(190%);
+  -webkit-backdrop-filter: blur(34px) saturate(190%);
+}
+
+.filter-panel,
+.glass-panel,
+.recipe-guidance-card,
+.ingredients-panel,
+.steps-panel {
+  background-color: color-mix(in srgb, var(--surface) 64%, transparent);
+}
+
+.filter-panel:hover,
+.glass-panel:hover,
+.browse-card:hover,
+.favorite-card:hover,
+.week-day:hover,
+.planner-add:hover,
+.cooking-video-card:hover {
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.56),
+    inset 0 -1px 0 rgba(80, 69, 54, 0.04),
+    0 24px 64px rgba(58, 54, 45, 0.11),
+    0 4px 14px rgba(58, 54, 45, 0.055);
+}
+
+.filter-panel:hover::before,
+.glass-panel:hover::before,
+.result-card:hover::before,
+.browse-card:hover::before,
+.favorite-card:hover::before,
+.cooking-video-card:hover::before {
+  opacity: 0.82;
+}
+
+.filter-panel:hover::after,
+.glass-panel:hover::after,
+.result-card:hover::after,
+.browse-card:hover::after,
+.favorite-card:hover::after,
+.cooking-video-card:hover::after {
+  animation: glass-sheen 920ms cubic-bezier(0.18, 0.68, 0.3, 1) both;
+}
+
+.result-card,
+.browse-card,
+.favorite-card,
+.cooking-video-card,
+.glass-panel {
+  border-radius: 26px;
+}
+
+.result-card:hover,
+.browse-card:hover,
+.favorite-card:hover {
+  transform: translateY(-3px);
+}
+
+.site-header nav button,
+.brand,
+.theme-button,
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  transition:
+    transform 220ms cubic-bezier(0.22, 0.8, 0.22, 1),
+    box-shadow 260ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.975);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ring) 78%, white);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--ring) 14%, transparent);
+}
+
+.recipe-video-feature-wrap {
+  margin: clamp(18px, 3vw, 34px) 0 clamp(22px, 3vw, 38px);
+  animation: recipe-video-arrive 640ms cubic-bezier(0.22, 0.8, 0.22, 1) both;
+}
+
+.recipe-video-featured {
+  width: 100%;
+  padding: clamp(14px, 2vw, 24px);
+  border-radius: clamp(20px, 2.8vw, 32px);
+  background-color: color-mix(in srgb, var(--surface) 73%, transparent);
+}
+
+.recipe-video-featured .cooking-video-heading {
+  gap: 13px;
+  margin-bottom: clamp(13px, 1.8vw, 19px);
+}
+
+.recipe-video-featured .cooking-video-icon {
+  width: 42px;
+  height: 42px;
+}
+
+.recipe-video-featured .cooking-video-heading strong {
+  font-size: clamp(14px, 1.55vw, 18px);
+}
+
+.recipe-video-featured .cooking-video-heading small {
+  font-size: 12px;
+}
+
+.recipe-video-featured .video-source-badge {
+  margin-left: auto;
+  padding: 7px 10px;
+  border: 1px solid color-mix(in srgb, var(--green) 17%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--green) 9%, var(--surface));
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.recipe-video-featured .cooking-video-frame {
+  overflow: hidden;
+  aspect-ratio: 16 / 8.7;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: clamp(14px, 2vw, 23px);
+  background: #181716;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 18px 48px rgba(20, 21, 18, 0.17);
+}
+
+.recipe-video-featured .cooking-video-frame iframe {
+  min-height: 100%;
+}
+
+.recipe-video-featured .cooking-video-source {
+  margin-top: 15px;
+  padding: 13px 15px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  font-size: 13px;
+}
+
+.recipe-video-featured .cooking-video-attribution-copy strong {
+  font-size: 13px;
+}
+
+.recipe-video-featured .cooking-video-attribution-copy small {
+  font-size: 11px;
+}
+
+.recipe-video-featured .cooking-video-note {
+  margin: 9px 2px 1px;
+  font-size: 12px;
+}
+
+.recipe-video-featured .cooking-video-empty {
+  min-height: clamp(175px, 24vw, 290px);
+  border-style: solid;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(255, 255, 255, 0.72),
+      transparent 60%
+    ),
+    color-mix(in srgb, var(--surface-2) 74%, transparent);
+}
+
+.dark .site-header,
+:root[data-theme="dark"] .site-header {
+  border-bottom-color: rgba(255, 255, 255, 0.11);
+  background-color: rgba(29, 38, 33, 0.72);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme="dark"] .site-header::before,
+:root[data-theme="dark"] .filter-panel::before,
+:root[data-theme="dark"] .glass-panel::before,
+:root[data-theme="dark"] .result-card::before,
+:root[data-theme="dark"] .browse-card::before,
+:root[data-theme="dark"] .favorite-card::before,
+:root[data-theme="dark"] .week-day::before,
+:root[data-theme="dark"] .history-item::before,
+:root[data-theme="dark"] .planner-add::before,
+:root[data-theme="dark"] .modal::before,
+:root[data-theme="dark"] .cooking-video-card::before,
+:root[data-theme="dark"] .recipe-guidance-card::before,
+:root[data-theme="dark"] .ingredients-panel::before,
+:root[data-theme="dark"] .steps-panel::before {
+  background:
+    radial-gradient(
+      ellipse 62% 88% at var(--liquid-x, 16%) var(--liquid-y, 0%),
+      rgba(255, 255, 255, 0.2),
+      rgba(255, 255, 255, 0.065) 31%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 48% 32% at 92% 0%,
+      rgba(236, 170, 133, 0.12),
+      transparent 78%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.11),
+      transparent 42%,
+      rgba(255, 255, 255, 0.035)
+    );
+}
+
+:root[data-theme="dark"] .filter-panel,
+:root[data-theme="dark"] .glass-panel,
+:root[data-theme="dark"] .result-card,
+:root[data-theme="dark"] .browse-card,
+:root[data-theme="dark"] .favorite-card,
+:root[data-theme="dark"] .week-day,
+:root[data-theme="dark"] .history-item,
+:root[data-theme="dark"] .planner-add,
+:root[data-theme="dark"] .modal,
+:root[data-theme="dark"] .cooking-video-card,
+:root[data-theme="dark"] .recipe-guidance-card,
+:root[data-theme="dark"] .ingredients-panel,
+:root[data-theme="dark"] .steps-panel {
+  border-color: rgba(255, 255, 255, 0.12);
+  background-color: color-mix(in srgb, var(--surface) 82%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 1px 0 0 rgba(255, 255, 255, 0.07),
+    0 20px 56px rgba(0, 0, 0, 0.22);
+}
+
+@keyframes glass-sheen {
+  0% {
+    opacity: 0;
+    transform: translateX(-62%);
+  }
+  30% {
+    opacity: 0.68;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(62%);
+  }
+}
+
+@keyframes glass-sheen-breathe {
+  0%,
+  16%,
+  100% {
+    opacity: 0;
+    transform: translateX(-58%);
+  }
+  39% {
+    opacity: 0.2;
+    transform: translateX(-12%);
+  }
+  50% {
+    opacity: 0.34;
+    transform: translateX(8%);
+  }
+  64% {
+    opacity: 0;
+    transform: translateX(58%);
+  }
+}
+
+@keyframes hanipick-ambient {
+  from {
+    background-position:
+      0% 0%,
+      100% 0%,
+      50% 100%,
+      0 0;
+  }
+  to {
+    background-position:
+      22% 28%,
+      78% 18%,
+      38% 72%,
+      0 0;
+  }
+}
+
+@keyframes recipe-video-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 700px) {
+  .recipe-video-featured .cooking-video-frame {
+    aspect-ratio: 16 / 9;
+  }
+
+  .recipe-video-featured .cooking-video-source {
+    padding: 11px 12px;
+  }
+
+  .recipe-video-featured .cooking-video-empty {
+    min-height: 185px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .filter-panel,
+  .glass-panel,
+  .result-card,
+  .browse-card,
+  .favorite-card,
+  .week-day,
+  .history-item,
+  .planner-add,
+  .modal,
+  .cooking-video-card,
+  .recipe-guidance-card,
+  .ingredients-panel,
+  .steps-panel,
+  button,
+  .recipe-video-feature-wrap,
+  .app-shell {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .filter-panel:hover,
+  .glass-panel:hover,
+  .browse-card:hover,
+  .favorite-card:hover,
+  .week-day:hover,
+  .planner-add:hover,
+  .result-card:hover,
+  .browse-card:hover,
+  .favorite-card:hover {
+    transform: none;
+  }
+}
+
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .site-header,
+  .filter-panel,
+  .glass-panel,
+  .result-card,
+  .browse-card,
+  .favorite-card,
+  .week-day,
+  .history-item,
+  .planner-add,
+  .modal,
+  .cooking-video-card,
+  .recipe-guidance-card,
+  .ingredients-panel,
+  .steps-panel {
+    background-color: var(--surface);
+  }
+}

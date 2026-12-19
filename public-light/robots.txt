@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://average-violet-n00xngwf.edgeone.dev/sitemap.xml

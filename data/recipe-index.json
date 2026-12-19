@@ -1,0 +1,1770 @@
+{
+  "bibimbap": {
+    "kind": "home",
+    "ingredients": [
+      "밥",
+      "애호박",
+      "당근",
+      "시금치",
+      "달걀",
+      "고추장",
+      "참기름",
+      "식용유",
+      "다진 마늘",
+      "소금"
+    ]
+  },
+  "kimchi-fried-rice": {
+    "kind": "home",
+    "ingredients": [
+      "밥",
+      "김치",
+      "양파",
+      "식용유",
+      "간장",
+      "달걀"
+    ]
+  },
+  "doenjang-jjigae": {
+    "kind": "home",
+    "ingredients": [
+      "물",
+      "된장",
+      "두부",
+      "애호박",
+      "양파",
+      "대파"
+    ]
+  },
+  "bulgogi": {
+    "kind": "home",
+    "ingredients": [
+      "소고기 불고기용",
+      "양파",
+      "당근",
+      "간장",
+      "설탕",
+      "다진 마늘",
+      "참기름"
+    ]
+  },
+  "gimbap": {
+    "kind": "home",
+    "ingredients": [
+      "김밥용 김",
+      "밥",
+      "당근",
+      "오이",
+      "달걀",
+      "단무지",
+      "참기름",
+      "식용유",
+      "소금"
+    ]
+  },
+  "fried-rice": {
+    "kind": "home",
+    "ingredients": [
+      "밥",
+      "새우",
+      "달걀",
+      "대파",
+      "식용유",
+      "간장"
+    ]
+  },
+  "udon": {
+    "kind": "home",
+    "ingredients": [
+      "우동면",
+      "물",
+      "국간장",
+      "어묵",
+      "대파"
+    ]
+  },
+  "onigiri": {
+    "kind": "home",
+    "ingredients": [
+      "밥",
+      "참치 통조림",
+      "마요네즈",
+      "소금",
+      "김"
+    ]
+  },
+  "cream-pasta": {
+    "kind": "home",
+    "ingredients": [
+      "파스타면",
+      "우유",
+      "생크림",
+      "양파",
+      "버섯",
+      "소금",
+      "버터"
+    ]
+  },
+  "tomato-pasta": {
+    "kind": "home",
+    "ingredients": [
+      "파스타면",
+      "토마토소스",
+      "양파",
+      "올리브유",
+      "소금"
+    ]
+  },
+  "salad": {
+    "kind": "home",
+    "ingredients": [
+      "샐러드 채소",
+      "방울토마토",
+      "모차렐라 치즈",
+      "올리브유",
+      "발사믹 식초"
+    ]
+  },
+  "tteokbokki": {
+    "kind": "home",
+    "ingredients": [
+      "떡볶이 떡",
+      "어묵",
+      "물",
+      "고추장",
+      "설탕",
+      "대파"
+    ]
+  },
+  "ramyeon": {
+    "kind": "home",
+    "ingredients": [
+      "라면",
+      "물",
+      "달걀",
+      "대파"
+    ]
+  },
+  "sub-sandwich": {
+    "kind": "home",
+    "ingredients": [
+      "식빵",
+      "상추",
+      "토마토",
+      "치즈",
+      "마요네즈"
+    ]
+  },
+  "pancake": {
+    "kind": "home",
+    "ingredients": [
+      "팬케이크 가루",
+      "우유",
+      "달걀",
+      "바나나",
+      "식용유"
+    ]
+  },
+  "fruit-yogurt": {
+    "kind": "home",
+    "ingredients": [
+      "플레인 요거트",
+      "바나나",
+      "딸기",
+      "꿀"
+    ]
+  },
+  "samgyetang": {
+    "kind": "home",
+    "ingredients": [
+      "영계",
+      "찹쌀",
+      "마늘",
+      "대추",
+      "물",
+      "소금"
+    ]
+  },
+  "kongguksu": {
+    "kind": "home",
+    "ingredients": [
+      "소면",
+      "무가당 두유",
+      "볶은 콩가루",
+      "오이",
+      "깨소금",
+      "소금"
+    ]
+  },
+  "jeon": {
+    "kind": "home",
+    "ingredients": [
+      "쪽파",
+      "부침가루",
+      "찬물",
+      "오징어와 새우",
+      "달걀",
+      "식용유"
+    ]
+  },
+  "jajangmyeon": {
+    "kind": "home",
+    "ingredients": [
+      "중화면",
+      "돼지고기",
+      "양파",
+      "춘장",
+      "애호박",
+      "물",
+      "전분물",
+      "식용유"
+    ]
+  },
+  "jjamppong": {
+    "kind": "home",
+    "ingredients": [
+      "중화면",
+      "모둠 해물",
+      "양배추",
+      "양파",
+      "고춧가루",
+      "물 또는 육수",
+      "간장",
+      "식용유"
+    ]
+  },
+  "tangsuyuk": {
+    "kind": "home",
+    "ingredients": [
+      "돼지고기 등심",
+      "감자전분",
+      "달걀 흰자",
+      "당근",
+      "식초",
+      "설탕",
+      "간장",
+      "식용유",
+      "물(소스)"
+    ]
+  },
+  "mapo-tofu": {
+    "kind": "home",
+    "ingredients": [
+      "두부",
+      "다진 돼지고기",
+      "대파",
+      "마파두부 소스",
+      "물",
+      "전분물",
+      "식용유"
+    ]
+  },
+  "dim-sum": {
+    "kind": "home",
+    "ingredients": [
+      "만두피",
+      "다진 새우",
+      "다진 돼지고기",
+      "대파",
+      "간장",
+      "참기름"
+    ]
+  },
+  "sushi": {
+    "kind": "home",
+    "ingredients": [
+      "밥",
+      "초밥용 생선",
+      "식초",
+      "설탕",
+      "소금",
+      "와사비"
+    ]
+  },
+  "tonkatsu": {
+    "kind": "home",
+    "ingredients": [
+      "돼지고기 등심",
+      "밀가루",
+      "달걀",
+      "빵가루",
+      "식용유",
+      "돈가스 소스"
+    ]
+  },
+  "oyakodon": {
+    "kind": "home",
+    "ingredients": [
+      "밥",
+      "닭다리살",
+      "양파",
+      "달걀",
+      "간장",
+      "물",
+      "설탕"
+    ]
+  },
+  "salmon-don": {
+    "kind": "home",
+    "ingredients": [
+      "밥",
+      "초밥용 연어",
+      "간장",
+      "레몬즙",
+      "아보카도",
+      "김가루"
+    ]
+  },
+  "margherita": {
+    "kind": "home",
+    "ingredients": [
+      "또띠야 또는 피자 도우",
+      "토마토소스",
+      "모차렐라 치즈",
+      "방울토마토",
+      "바질",
+      "올리브유"
+    ]
+  },
+  "steak": {
+    "kind": "home",
+    "ingredients": [
+      "스테이크용 소고기",
+      "소금",
+      "후추",
+      "버터",
+      "마늘",
+      "식용유"
+    ]
+  },
+  "risotto": {
+    "kind": "home",
+    "ingredients": [
+      "쌀",
+      "양송이버섯",
+      "양파",
+      "따뜻한 육수",
+      "버터",
+      "파르메산 치즈"
+    ]
+  },
+  "eomuk": {
+    "kind": "home",
+    "ingredients": [
+      "어묵",
+      "무",
+      "대파",
+      "멸치 육수",
+      "국간장"
+    ]
+  },
+  "sundae": {
+    "kind": "assembly",
+    "ingredients": [
+      "포장 순대",
+      "소금",
+      "후추",
+      "깻잎"
+    ]
+  },
+  "cheese-stick": {
+    "kind": "home",
+    "ingredients": [
+      "모차렐라 치즈",
+      "밀가루",
+      "달걀",
+      "빵가루",
+      "식용유"
+    ]
+  },
+  "tteok-kkochi": {
+    "kind": "home",
+    "ingredients": [
+      "떡볶이 떡",
+      "고추장",
+      "케첩",
+      "올리고당",
+      "물",
+      "식용유"
+    ]
+  },
+  "burger": {
+    "kind": "home",
+    "ingredients": [
+      "햄버거 번",
+      "소고기 패티",
+      "체다 치즈",
+      "양상추",
+      "토마토",
+      "케첩"
+    ]
+  },
+  "chicken-burger": {
+    "kind": "home",
+    "ingredients": [
+      "햄버거 번",
+      "닭가슴살 패티",
+      "양상추",
+      "마요네즈",
+      "토마토",
+      "치즈"
+    ]
+  },
+  "fried-chicken": {
+    "kind": "home",
+    "ingredients": [
+      "닭다리살",
+      "우유",
+      "감자전분",
+      "빵가루",
+      "소금",
+      "식용유"
+    ]
+  },
+  "french-fries": {
+    "kind": "home",
+    "ingredients": [
+      "감자",
+      "식용유",
+      "소금",
+      "후추"
+    ]
+  },
+  "hotdog": {
+    "kind": "home",
+    "ingredients": [
+      "핫도그 번",
+      "소시지",
+      "양파",
+      "케첩",
+      "머스터드",
+      "물"
+    ]
+  },
+  "waffle": {
+    "kind": "home",
+    "ingredients": [
+      "와플 믹스",
+      "달걀",
+      "우유",
+      "녹인 버터",
+      "딸기",
+      "메이플 시럽"
+    ]
+  },
+  "cheesecake": {
+    "kind": "home",
+    "ingredients": [
+      "크림치즈",
+      "플레인 요거트",
+      "설탕",
+      "다이제 과자",
+      "녹인 버터",
+      "젤라틴"
+    ]
+  },
+  "bingsu": {
+    "kind": "home",
+    "ingredients": [
+      "우유 얼음 또는 빙수 얼음",
+      "팥",
+      "딸기",
+      "연유",
+      "시리얼"
+    ]
+  },
+  "croissant": {
+    "kind": "home",
+    "ingredients": [
+      "냉동 크루아상 생지",
+      "달걀 노른자",
+      "우유",
+      "딸기잼"
+    ]
+  },
+  "cup-rice": {
+    "kind": "assembly",
+    "ingredients": [
+      "편의점 컵밥",
+      "김치",
+      "김가루"
+    ]
+  },
+  "store-gimbap": {
+    "kind": "assembly",
+    "ingredients": [
+      "편의점 삼각김밥",
+      "우유 또는 두유",
+      "방울토마토"
+    ]
+  },
+  "store-salad": {
+    "kind": "assembly",
+    "ingredients": [
+      "편의점 샐러드",
+      "삶은 달걀",
+      "드레싱",
+      "식빵"
+    ]
+  },
+  "store-sandwich": {
+    "kind": "assembly",
+    "ingredients": [
+      "편의점 샌드위치",
+      "우유 또는 두유",
+      "바나나"
+    ]
+  },
+  "store-ramyeon": {
+    "kind": "assembly",
+    "ingredients": [
+      "편의점 컵라면",
+      "뜨거운 물",
+      "삶은 달걀",
+      "김치"
+    ]
+  },
+  "store-fruit": {
+    "kind": "assembly",
+    "ingredients": [
+      "편의점 컵과일",
+      "플레인 요거트",
+      "그래놀라"
+    ]
+  },
+  "store-egg": {
+    "kind": "assembly",
+    "ingredients": [
+      "포장 삶은 달걀",
+      "바나나",
+      "두유",
+      "소금"
+    ]
+  },
+  "store-dosirak": {
+    "kind": "assembly",
+    "ingredients": [
+      "편의점 도시락",
+      "김치",
+      "생수"
+    ]
+  },
+  "pad-thai": {
+    "kind": "home",
+    "ingredients": [
+      "쌀국수 면",
+      "새우",
+      "달걀",
+      "숙주",
+      "피시소스",
+      "간장",
+      "라임",
+      "식용유",
+      "설탕"
+    ]
+  },
+  "pho": {
+    "kind": "home",
+    "ingredients": [
+      "쌀국수 면",
+      "소고기 샤브샤브용",
+      "쌀국수 육수",
+      "숙주",
+      "대파",
+      "라임"
+    ]
+  },
+  "nasi-goreng": {
+    "kind": "home",
+    "ingredients": [
+      "찬밥",
+      "새우",
+      "달걀",
+      "양파",
+      "간장",
+      "케첩",
+      "대파",
+      "식용유"
+    ]
+  },
+  "banh-mi": {
+    "kind": "home",
+    "ingredients": [
+      "바게트",
+      "구운 닭고기",
+      "당근",
+      "오이",
+      "마요네즈",
+      "식초",
+      "설탕",
+      "고수(선택)",
+      "후추"
+    ]
+  },
+  "butter-chicken-curry": {
+    "kind": "home",
+    "ingredients": [
+      "닭다리살",
+      "토마토소스",
+      "플레인 요거트",
+      "버터",
+      "카레가루",
+      "생크림",
+      "밥"
+    ]
+  },
+  "palak-paneer": {
+    "kind": "home",
+    "ingredients": [
+      "시금치",
+      "구운 두부",
+      "양파",
+      "토마토",
+      "생크림",
+      "카레가루",
+      "밥",
+      "물"
+    ]
+  },
+  "dal-curry": {
+    "kind": "home",
+    "ingredients": [
+      "빨간 렌틸콩",
+      "양파",
+      "토마토",
+      "카레가루",
+      "물",
+      "코코넛밀크",
+      "밥",
+      "식용유"
+    ]
+  },
+  "tandoori-chicken": {
+    "kind": "home",
+    "ingredients": [
+      "닭다리살",
+      "플레인 요거트",
+      "카레가루",
+      "파프리카 가루",
+      "레몬즙",
+      "소금"
+    ]
+  },
+  "beef-taco": {
+    "kind": "home",
+    "ingredients": [
+      "소고기 다짐육",
+      "또띠야",
+      "양상추",
+      "토마토",
+      "타코 시즈닝",
+      "체다 치즈",
+      "식용유",
+      "물"
+    ]
+  },
+  "chicken-burrito": {
+    "kind": "home",
+    "ingredients": [
+      "또띠야",
+      "밥",
+      "익힌 닭가슴살",
+      "검은콩",
+      "살사",
+      "체다 치즈"
+    ]
+  },
+  "cheese-quesadilla": {
+    "kind": "home",
+    "ingredients": [
+      "또띠야",
+      "모차렐라 치즈",
+      "체다 치즈",
+      "옥수수",
+      "살사",
+      "식용유"
+    ]
+  },
+  "nachos": {
+    "kind": "home",
+    "ingredients": [
+      "나초 칩",
+      "체다 치즈",
+      "옥수수",
+      "토마토",
+      "플레인 요거트",
+      "라임즙"
+    ]
+  },
+  "hoe-deopbap": {
+    "kind": "home",
+    "ingredients": [
+      "밥",
+      "회용 생선",
+      "상추",
+      "오이",
+      "초고추장",
+      "참기름"
+    ]
+  },
+  "salmon-poke": {
+    "kind": "home",
+    "ingredients": [
+      "밥",
+      "회용 연어",
+      "아보카도",
+      "오이",
+      "간장",
+      "참기름",
+      "옥수수"
+    ]
+  },
+  "grilled-mackerel": {
+    "kind": "home",
+    "ingredients": [
+      "손질 고등어",
+      "소금",
+      "레몬",
+      "밥",
+      "상추"
+    ]
+  },
+  "seafood-pancake": {
+    "kind": "home",
+    "ingredients": [
+      "부침가루",
+      "찬물",
+      "모둠 해물",
+      "부추",
+      "달걀",
+      "식용유"
+    ]
+  },
+  "chicken-salad": {
+    "kind": "home",
+    "ingredients": [
+      "익힌 닭가슴살",
+      "샐러드 채소",
+      "방울토마토",
+      "오이",
+      "올리브유",
+      "레몬즙",
+      "소금"
+    ]
+  },
+  "tofu-salad": {
+    "kind": "home",
+    "ingredients": [
+      "두부",
+      "샐러드 채소",
+      "방울토마토",
+      "간장",
+      "식초",
+      "참기름"
+    ]
+  },
+  "quinoa-bowl": {
+    "kind": "home",
+    "ingredients": [
+      "퀴노아",
+      "물",
+      "병아리콩",
+      "오이",
+      "방울토마토",
+      "올리브유",
+      "레몬즙"
+    ]
+  },
+  "greek-yogurt-bowl": {
+    "kind": "home",
+    "ingredients": [
+      "그릭요거트",
+      "바나나",
+      "블루베리",
+      "그래놀라",
+      "꿀"
+    ]
+  },
+  "avocado-toast": {
+    "kind": "home",
+    "ingredients": [
+      "식빵",
+      "아보카도",
+      "레몬즙",
+      "달걀",
+      "소금",
+      "후추"
+    ]
+  },
+  "french-toast": {
+    "kind": "home",
+    "ingredients": [
+      "식빵",
+      "달걀",
+      "우유",
+      "설탕",
+      "버터",
+      "메이플 시럽"
+    ]
+  },
+  "eggs-benedict": {
+    "kind": "home",
+    "ingredients": [
+      "잉글리시 머핀",
+      "달걀",
+      "슬라이스 햄",
+      "홀랜다이즈 소스",
+      "식초",
+      "시금치",
+      "물(수란용)"
+    ]
+  },
+  "omelette": {
+    "kind": "home",
+    "ingredients": [
+      "달걀",
+      "우유",
+      "양파",
+      "파프리카",
+      "시금치",
+      "치즈",
+      "식용유"
+    ]
+  },
+  "galbijjim": {
+    "kind": "home",
+    "ingredients": [
+      "손질 소갈비",
+      "무",
+      "당근",
+      "간장",
+      "배즙",
+      "다진 마늘",
+      "물"
+    ]
+  },
+  "sundubu-jjigae": {
+    "kind": "home",
+    "ingredients": [
+      "순두부",
+      "달걀",
+      "애호박",
+      "양파",
+      "고춧가루",
+      "국간장",
+      "물",
+      "식용유"
+    ]
+  },
+  "jeyuk-bokkeum": {
+    "kind": "home",
+    "ingredients": [
+      "얇게 썬 돼지고기",
+      "양파",
+      "대파",
+      "고추장",
+      "간장",
+      "설탕",
+      "다진 마늘",
+      "식용유"
+    ]
+  },
+  "japchae": {
+    "kind": "home",
+    "ingredients": [
+      "당면",
+      "시금치",
+      "당근",
+      "양파",
+      "간장",
+      "참기름",
+      "설탕"
+    ]
+  },
+  "dak-galbi": {
+    "kind": "home",
+    "ingredients": [
+      "닭다리살",
+      "양배추",
+      "고구마",
+      "고추장",
+      "간장",
+      "올리고당",
+      "물",
+      "식용유"
+    ]
+  },
+  "malatang": {
+    "kind": "home",
+    "ingredients": [
+      "마라탕 소스",
+      "청경채",
+      "두부",
+      "버섯",
+      "분모자 또는 당면",
+      "물"
+    ]
+  },
+  "yuringi": {
+    "kind": "home",
+    "ingredients": [
+      "닭다리살",
+      "전분",
+      "간장",
+      "식초",
+      "설탕",
+      "대파",
+      "물",
+      "식용유"
+    ]
+  },
+  "stir-fried-jjamppong": {
+    "kind": "home",
+    "ingredients": [
+      "중화면",
+      "손질 오징어",
+      "양배추",
+      "양파",
+      "고춧가루",
+      "간장",
+      "물",
+      "식용유"
+    ]
+  },
+  "katsudon": {
+    "kind": "home",
+    "ingredients": [
+      "시판 돈가스",
+      "밥",
+      "달걀",
+      "양파",
+      "간장",
+      "물",
+      "설탕"
+    ]
+  },
+  "cold-soba": {
+    "kind": "home",
+    "ingredients": [
+      "메밀면",
+      "쯔유",
+      "물",
+      "쪽파",
+      "김가루",
+      "무"
+    ]
+  },
+  "yakisoba": {
+    "kind": "home",
+    "ingredients": [
+      "중화면",
+      "양배추",
+      "돼지고기",
+      "돈가스 소스",
+      "간장",
+      "식용유"
+    ]
+  },
+  "mazesoba": {
+    "kind": "home",
+    "ingredients": [
+      "굵은 면",
+      "다진 돼지고기",
+      "달걀노른자",
+      "간장",
+      "굴소스",
+      "쪽파",
+      "김가루"
+    ]
+  },
+  "lasagna": {
+    "kind": "home",
+    "ingredients": [
+      "라자냐 면",
+      "다진 소고기",
+      "토마토소스",
+      "모차렐라 치즈",
+      "양파",
+      "우유"
+    ]
+  },
+  "pesto-pasta": {
+    "kind": "home",
+    "ingredients": [
+      "파스타",
+      "바질 페스토",
+      "방울토마토",
+      "파마산 치즈",
+      "올리브유"
+    ]
+  },
+  "gambas": {
+    "kind": "home",
+    "ingredients": [
+      "손질 새우",
+      "마늘",
+      "올리브유",
+      "방울토마토",
+      "바게트",
+      "소금"
+    ]
+  },
+  "french-onion-soup": {
+    "kind": "home",
+    "ingredients": [
+      "양파",
+      "버터",
+      "물",
+      "치킨스톡",
+      "바게트",
+      "모차렐라 치즈"
+    ]
+  },
+  "gim-mari": {
+    "kind": "home",
+    "ingredients": [
+      "김밥용 김",
+      "당면",
+      "당근",
+      "간장",
+      "설탕",
+      "튀김가루",
+      "물",
+      "식용유"
+    ]
+  },
+  "egg-bread": {
+    "kind": "home",
+    "ingredients": [
+      "모닝빵",
+      "달걀",
+      "우유",
+      "버터",
+      "소금"
+    ]
+  },
+  "rabokki": {
+    "kind": "home",
+    "ingredients": [
+      "떡볶이 떡",
+      "라면 사리",
+      "고추장",
+      "간장",
+      "설탕",
+      "물",
+      "대파"
+    ]
+  },
+  "onion-rings": {
+    "kind": "home",
+    "ingredients": [
+      "양파",
+      "밀가루",
+      "달걀",
+      "빵가루",
+      "식용유"
+    ]
+  },
+  "chicken-wrap": {
+    "kind": "home",
+    "ingredients": [
+      "또띠야",
+      "익힌 닭가슴살",
+      "양상추",
+      "토마토",
+      "플레인 요거트",
+      "옥수수",
+      "소금"
+    ]
+  },
+  "tiramisu": {
+    "kind": "home",
+    "ingredients": [
+      "카스텔라",
+      "마스카르포네 치즈",
+      "생크림",
+      "설탕",
+      "차가운 커피",
+      "코코아가루"
+    ]
+  },
+  "crepe": {
+    "kind": "home",
+    "ingredients": [
+      "밀가루",
+      "달걀",
+      "우유",
+      "설탕",
+      "버터",
+      "딸기",
+      "생크림"
+    ]
+  },
+  "macaron": {
+    "kind": "home",
+    "ingredients": [
+      "마카롱 믹스",
+      "물",
+      "버터",
+      "우유"
+    ]
+  },
+  "store-protein": {
+    "kind": "assembly",
+    "ingredients": [
+      "포장 단백질 간식",
+      "씻어 먹는 과일",
+      "물"
+    ]
+  },
+  "store-oats": {
+    "kind": "assembly",
+    "ingredients": [
+      "즉석 오트밀 컵",
+      "물 또는 우유",
+      "바나나"
+    ]
+  },
+  "bun-cha": {
+    "kind": "home",
+    "ingredients": [
+      "쌀국수면",
+      "돼지고기",
+      "상추",
+      "오이",
+      "피시소스",
+      "라임즙",
+      "설탕",
+      "물"
+    ]
+  },
+  "banh-xeo": {
+    "kind": "home",
+    "ingredients": [
+      "쌀가루",
+      "코코넛밀크",
+      "물",
+      "손질 새우",
+      "숙주",
+      "식용유"
+    ]
+  },
+  "green-curry": {
+    "kind": "home",
+    "ingredients": [
+      "그린 커리 페이스트",
+      "닭다리살",
+      "코코넛밀크",
+      "가지",
+      "밥",
+      "물"
+    ]
+  },
+  "chicken-tikka-masala": {
+    "kind": "home",
+    "ingredients": [
+      "닭다리살",
+      "플레인 요거트",
+      "토마토소스",
+      "생크림",
+      "카레가루",
+      "밥",
+      "식용유"
+    ]
+  },
+  "samosa": {
+    "kind": "home",
+    "ingredients": [
+      "감자",
+      "완두콩",
+      "카레가루",
+      "만두피",
+      "식용유"
+    ]
+  },
+  "biryani": {
+    "kind": "home",
+    "ingredients": [
+      "쌀",
+      "닭다리살",
+      "양파",
+      "카레가루",
+      "물",
+      "플레인 요거트"
+    ]
+  },
+  "burrito-bowl": {
+    "kind": "home",
+    "ingredients": [
+      "밥",
+      "검은콩 통조림",
+      "옥수수",
+      "토마토",
+      "아보카도",
+      "플레인 요거트"
+    ]
+  },
+  "chili-con-carne": {
+    "kind": "home",
+    "ingredients": [
+      "다진 소고기",
+      "강낭콩 통조림",
+      "토마토소스",
+      "양파",
+      "파프리카가루",
+      "물"
+    ]
+  },
+  "enchilada": {
+    "kind": "home",
+    "ingredients": [
+      "또띠야",
+      "익힌 닭가슴살",
+      "토마토소스",
+      "옥수수",
+      "모차렐라 치즈",
+      "검은콩"
+    ]
+  },
+  "oyster-soup-rice": {
+    "kind": "home",
+    "ingredients": [
+      "손질 굴",
+      "밥",
+      "무",
+      "대파",
+      "국간장",
+      "물"
+    ]
+  },
+  "butter-shrimp": {
+    "kind": "home",
+    "ingredients": [
+      "손질 새우",
+      "버터",
+      "다진 마늘",
+      "레몬즙",
+      "파슬리",
+      "소금"
+    ]
+  },
+  "seafood-pasta": {
+    "kind": "home",
+    "ingredients": [
+      "파스타",
+      "손질 해산물",
+      "토마토소스",
+      "마늘",
+      "올리브유",
+      "물"
+    ]
+  },
+  "sweet-pumpkin-salad": {
+    "kind": "home",
+    "ingredients": [
+      "단호박",
+      "플레인 요거트",
+      "꿀",
+      "건포도",
+      "호두"
+    ]
+  },
+  "lentil-bowl": {
+    "kind": "home",
+    "ingredients": [
+      "삶은 렌틸콩",
+      "현미밥",
+      "오이",
+      "방울토마토",
+      "올리브유",
+      "레몬즙"
+    ]
+  },
+  "chicken-poke": {
+    "kind": "home",
+    "ingredients": [
+      "밥",
+      "익힌 닭가슴살",
+      "오이",
+      "아보카도",
+      "옥수수",
+      "간장",
+      "참기름"
+    ]
+  },
+  "croque-monsieur": {
+    "kind": "home",
+    "ingredients": [
+      "식빵",
+      "슬라이스 햄",
+      "슬라이스 치즈",
+      "버터",
+      "우유",
+      "밀가루",
+      "소금"
+    ]
+  },
+  "egg-sandwich": {
+    "kind": "home",
+    "ingredients": [
+      "식빵",
+      "달걀",
+      "마요네즈",
+      "오이",
+      "소금",
+      "물(달걀 삶기)"
+    ]
+  },
+  "banana-pancake": {
+    "kind": "home",
+    "ingredients": [
+      "바나나",
+      "달걀",
+      "밀가루",
+      "우유",
+      "베이킹파우더",
+      "버터"
+    ]
+  },
+  "kimchi-jjigae": {
+    "kind": "home",
+    "ingredients": [
+      "익은 김치",
+      "돼지고기",
+      "두부",
+      "대파",
+      "물 또는 멸치 육수",
+      "고춧가루"
+    ]
+  },
+  "seolleongtang": {
+    "kind": "home",
+    "ingredients": [
+      "포장 사골 육수",
+      "삶은 양지",
+      "소면",
+      "대파",
+      "소금",
+      "밥"
+    ]
+  },
+  "gamjatang": {
+    "kind": "home",
+    "ingredients": [
+      "손질 돼지 등뼈",
+      "감자",
+      "배추 잎",
+      "시판 감자탕 양념",
+      "물",
+      "들깻가루"
+    ]
+  },
+  "bossam": {
+    "kind": "home",
+    "ingredients": [
+      "돼지고기 통삼겹",
+      "된장",
+      "양파",
+      "마늘",
+      "물",
+      "쌈 채소"
+    ]
+  },
+  "dakbokkeumtang": {
+    "kind": "home",
+    "ingredients": [
+      "손질 닭고기",
+      "감자",
+      "당근",
+      "고추장",
+      "간장",
+      "물"
+    ]
+  },
+  "ojingeo-bokkeum": {
+    "kind": "home",
+    "ingredients": [
+      "손질 오징어",
+      "양배추",
+      "양파",
+      "고추장",
+      "간장",
+      "올리고당",
+      "식용유"
+    ]
+  },
+  "gyeran-jjim": {
+    "kind": "home",
+    "ingredients": [
+      "달걀",
+      "물 또는 다시마 육수",
+      "소금",
+      "대파",
+      "참기름"
+    ]
+  },
+  "wonton-soup": {
+    "kind": "home",
+    "ingredients": [
+      "냉동 새우 완탕",
+      "물 또는 닭 육수",
+      "청경채",
+      "간장",
+      "대파"
+    ]
+  },
+  "yangjangpi": {
+    "kind": "home",
+    "ingredients": [
+      "해파리 냉채",
+      "삶은 돼지고기",
+      "오이",
+      "당근",
+      "달걀",
+      "겨자 소스"
+    ]
+  },
+  "kung-pao-chicken": {
+    "kind": "home",
+    "ingredients": [
+      "닭다리살",
+      "볶은 땅콩",
+      "파프리카",
+      "간장",
+      "식초",
+      "설탕",
+      "식용유",
+      "물"
+    ]
+  },
+  "mala-xiangguo": {
+    "kind": "home",
+    "ingredients": [
+      "마라샹궈 소스",
+      "손질 닭고기",
+      "연근",
+      "청경채",
+      "두부",
+      "당면",
+      "식용유"
+    ]
+  },
+  "gyudon": {
+    "kind": "home",
+    "ingredients": [
+      "얇은 소고기",
+      "양파",
+      "밥",
+      "간장",
+      "맛술",
+      "물"
+    ]
+  },
+  "tendon": {
+    "kind": "home",
+    "ingredients": [
+      "익힌 새우튀김",
+      "익힌 채소튀김",
+      "밥",
+      "간장",
+      "물",
+      "설탕"
+    ]
+  },
+  "yakitori": {
+    "kind": "home",
+    "ingredients": [
+      "닭다리살",
+      "대파",
+      "간장",
+      "설탕",
+      "물",
+      "꼬치"
+    ]
+  },
+  "okonomiyaki": {
+    "kind": "home",
+    "ingredients": [
+      "양배추",
+      "밀가루",
+      "달걀",
+      "물",
+      "베이컨",
+      "오코노미야키 소스"
+    ]
+  },
+  "carbonara": {
+    "kind": "home",
+    "ingredients": [
+      "스파게티",
+      "베이컨",
+      "달걀노른자",
+      "파마산 치즈",
+      "후추",
+      "면수"
+    ]
+  },
+  "clam-chowder": {
+    "kind": "home",
+    "ingredients": [
+      "손질 바지락살",
+      "감자",
+      "양파",
+      "우유",
+      "버터",
+      "물 또는 조개 육수"
+    ]
+  },
+  "fish-and-chips": {
+    "kind": "home",
+    "ingredients": [
+      "흰살생선 필레",
+      "감자",
+      "밀가루",
+      "달걀",
+      "빵가루",
+      "식용유"
+    ]
+  },
+  "chicken-parmesan": {
+    "kind": "home",
+    "ingredients": [
+      "닭가슴살",
+      "토마토소스",
+      "모차렐라 치즈",
+      "빵가루",
+      "파스타",
+      "식용유"
+    ]
+  },
+  "hotteok": {
+    "kind": "home",
+    "ingredients": [
+      "호떡 믹스",
+      "물",
+      "흑설탕 소",
+      "식용유"
+    ]
+  },
+  "bungeoppang": {
+    "kind": "home",
+    "ingredients": [
+      "붕어빵 또는 와플 믹스",
+      "달걀",
+      "우유",
+      "팥앙금",
+      "버터"
+    ]
+  },
+  "sundae-bokkeum": {
+    "kind": "home",
+    "ingredients": [
+      "포장 순대",
+      "양배추",
+      "양파",
+      "고추장",
+      "간장",
+      "물"
+    ]
+  },
+  "corn-cheese": {
+    "kind": "home",
+    "ingredients": [
+      "옥수수 통조림",
+      "마요네즈",
+      "모차렐라 치즈",
+      "버터",
+      "후추"
+    ]
+  },
+  "chicken-wings": {
+    "kind": "home",
+    "ingredients": [
+      "닭 날개",
+      "간장",
+      "꿀",
+      "다진 마늘",
+      "식용유",
+      "후추"
+    ]
+  },
+  "chicken-tenders": {
+    "kind": "home",
+    "ingredients": [
+      "닭가슴살",
+      "밀가루",
+      "달걀",
+      "빵가루",
+      "식용유"
+    ]
+  },
+  "souffle-pancake": {
+    "kind": "home",
+    "ingredients": [
+      "달걀",
+      "우유",
+      "박력분",
+      "설탕",
+      "베이킹파우더",
+      "버터"
+    ]
+  },
+  "egg-pudding": {
+    "kind": "home",
+    "ingredients": [
+      "달걀",
+      "우유",
+      "설탕",
+      "바닐라 향",
+      "물"
+    ]
+  },
+  "doner-kebab": {
+    "kind": "home",
+    "ingredients": [
+      "익힌 닭고기",
+      "피타빵",
+      "양상추",
+      "토마토",
+      "플레인 요거트",
+      "레몬즙"
+    ]
+  },
+  "falafel-bowl": {
+    "kind": "home",
+    "ingredients": [
+      "삶은 병아리콩",
+      "밥",
+      "오이",
+      "방울토마토",
+      "플레인 요거트",
+      "레몬즙",
+      "밀가루",
+      "식용유",
+      "소금"
+    ]
+  },
+  "shakshuka": {
+    "kind": "home",
+    "ingredients": [
+      "토마토 통조림",
+      "달걀",
+      "파프리카",
+      "양파",
+      "파프리카 가루",
+      "올리브유"
+    ]
+  },
+  "hummus-plate": {
+    "kind": "home",
+    "ingredients": [
+      "삶은 병아리콩",
+      "타히니",
+      "레몬즙",
+      "올리브유",
+      "마늘",
+      "피타빵",
+      "물"
+    ]
+  },
+  "paella": {
+    "kind": "home",
+    "ingredients": [
+      "쌀",
+      "손질 새우",
+      "손질 홍합",
+      "완두콩",
+      "토마토소스",
+      "물 또는 해산물 육수",
+      "올리브유"
+    ]
+  },
+  "ratatouille": {
+    "kind": "home",
+    "ingredients": [
+      "가지",
+      "애호박",
+      "토마토",
+      "양파",
+      "토마토소스",
+      "올리브유",
+      "소금"
+    ]
+  },
+  "moussaka": {
+    "kind": "home",
+    "ingredients": [
+      "가지",
+      "다진 소고기",
+      "토마토소스",
+      "감자",
+      "우유",
+      "모차렐라 치즈"
+    ]
+  },
+  "greek-salad": {
+    "kind": "home",
+    "ingredients": [
+      "토마토",
+      "오이",
+      "블랙 올리브",
+      "페타 치즈",
+      "올리브유",
+      "레몬즙"
+    ]
+  },
+  "salt-bread": {
+    "kind": "home",
+    "ingredients": [
+      "강력분",
+      "따뜻한 우유",
+      "드라이 이스트",
+      "설탕",
+      "버터",
+      "굵은 소금"
+    ]
+  },
+  "cinnamon-roll": {
+    "kind": "home",
+    "ingredients": [
+      "강력분",
+      "우유",
+      "드라이 이스트",
+      "버터",
+      "설탕",
+      "시나몬 가루"
+    ]
+  },
+  "bagel-sandwich": {
+    "kind": "home",
+    "ingredients": [
+      "베이글",
+      "크림치즈",
+      "훈제 연어",
+      "오이",
+      "양상추",
+      "레몬즙"
+    ]
+  },
+  "red-bean-bread": {
+    "kind": "home",
+    "ingredients": [
+      "강력분",
+      "우유",
+      "드라이 이스트",
+      "설탕",
+      "버터",
+      "팥앙금"
+    ]
+  },
+  "cream-bun": {
+    "kind": "home",
+    "ingredients": [
+      "모닝빵",
+      "생크림",
+      "설탕",
+      "바닐라 향",
+      "딸기"
+    ]
+  }
+}

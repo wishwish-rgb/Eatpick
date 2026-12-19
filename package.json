@@ -1,0 +1,44 @@
+{
+  "name": "eatpick",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/generate-recipe-index.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "start": "tsx server/index.ts",
+    "check": "tsc --noEmit",
+    "test": "tsx --test tests/api.test.ts",
+    "format:check": "prettier --check src server tests scripts vite.config.ts",
+    "recipes:ingredients": "node scripts/complete-recipe-ingredients.mjs",
+    "recipes:enrich": "node scripts/enrich-recipes.mjs",
+    "recipes:index": "node scripts/generate-recipe-index.mjs",
+    "assets:optimize": "node scripts/optimize-food-images.mjs",
+    "generate:food": "node scripts/generate-food-illustrations.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.1",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.468.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "@supabase/supabase-js": "2.120.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/leaflet": "^1.9.22",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^9.2.0",
+    "prettier": "^3.10.1",
+    "sharp": "^0.35.5",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

@@ -1,0 +1,1680 @@
+/* Tab changes grow from the button the visitor actually selected. */
+.app-view-transition {
+  position: relative !important;
+  isolation: isolate;
+  transform-origin: var(--view-origin-x, 50%) var(--view-origin-y, 8%);
+}
+
+.app-view-transition[data-motion="forward"],
+.app-view-transition[data-motion="backward"] {
+  animation: hanipick-glass-content-open 760ms cubic-bezier(0.2, 0.88, 0.22, 1.08)
+    both !important;
+}
+
+.app-view-transition[data-motion="forward"]::before,
+.app-view-transition[data-motion="backward"]::before {
+  position: absolute;
+  z-index: 100;
+  inset: 0;
+  display: block;
+  border: 1px solid color-mix(in srgb, var(--line) 48%, white);
+  border-radius: clamp(20px, 2vw, 32px);
+  background:
+    radial-gradient(
+      ellipse 82% 44% at 12% 0%,
+      color-mix(in srgb, var(--surface) 38%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(
+      138deg,
+      color-mix(in srgb, var(--surface) 38%, transparent),
+      color-mix(in srgb, var(--surface) 20%, transparent)
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 18px 44px rgba(52, 37, 25, 0.08);
+  -webkit-backdrop-filter: blur(14px) saturate(1.14);
+  backdrop-filter: blur(14px) saturate(1.14);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.015);
+  transform-origin: var(--view-origin-x, 50%) var(--view-origin-y, 8%);
+  animation: hanipick-glass-pane-open 820ms
+    cubic-bezier(0.2, 0.88, 0.22, 1.08) both;
+  will-change: transform, opacity;
+}
+
+@keyframes hanipick-glass-content-open {
+  0% {
+    opacity: 0.28;
+    transform: scale(0.955);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.009);
+  }
+  82% {
+    transform: scale(0.998);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hanipick-glass-pane-open {
+  0% {
+    opacity: 0.88;
+    border-radius: 999px;
+    transform: scale(0.015);
+  }
+  48% {
+    opacity: 0.74;
+    border-radius: clamp(22px, 2vw, 34px);
+    transform: scale(1.018);
+  }
+  74% {
+    opacity: 0.3;
+    transform: scale(1.003);
+  }
+  100% {
+    opacity: 0;
+    border-radius: clamp(20px, 2vw, 32px);
+    transform: scale(1);
+  }
+}
+
+/* The selected tab swells first, then settles as the frosted sheet opens. */
+.site-header nav button[data-bloom="true"] {
+  position: relative;
+  z-index: 5;
+  transform-origin: center;
+  animation: hanipick-nav-anchor-bloom 820ms
+    cubic-bezier(0.2, 0.88, 0.22, 1.08) both !important;
+  will-change: transform, box-shadow;
+}
+
+@keyframes hanipick-nav-anchor-bloom {
+  0% {
+    transform: scale(0.94);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  }
+  38% {
+    transform: scale(1.13);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      0 9px 24px rgba(173, 83, 51, 0.2);
+  }
+  70% {
+    transform: scale(0.985);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.56);
+  }
+}
+
+/* Cancel the old vertical entrance on pages and stagger browse cards by scale. */
+.app-view-transition[data-motion="forward"] .app-titlebar,
+.app-view-transition[data-motion="backward"] .app-titlebar,
+.app-view-transition[data-motion="forward"] .workspace-page,
+.app-view-transition[data-motion="backward"] .workspace-page,
+.app-view-transition[data-motion="forward"] .pick-section,
+.app-view-transition[data-motion="backward"] .pick-section,
+.app-view-transition[data-motion="forward"] .result-section,
+.app-view-transition[data-motion="backward"] .result-section,
+.app-view-transition[data-motion="forward"] .favorites-section,
+.app-view-transition[data-motion="backward"] .favorites-section,
+.app-view-transition[data-motion="forward"] .ad-slot,
+.app-view-transition[data-motion="backward"] .ad-slot {
+  animation: none !important;
+}
+
+.app-view-transition[data-motion="forward"] .browse-card,
+.app-view-transition[data-motion="backward"] .browse-card {
+  transform-origin: center;
+  animation-name: hanipick-browse-card-focus !important;
+  animation-duration: 680ms !important;
+  animation-timing-function: cubic-bezier(0.2, 0.88, 0.22, 1.08) !important;
+  animation-iteration-count: 1 !important;
+  animation-fill-mode: both !important;
+}
+
+@keyframes hanipick-browse-card-focus {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: scale(0.96);
+  }
+  62% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1.008);
+  }
+  82% {
+    transform: scale(0.998);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-view-transition[data-motion="forward"],
+  .app-view-transition[data-motion="backward"] {
+    animation: hanipick-reduced-view-fade 160ms ease-out both !important;
+    transform: none;
+  }
+
+  .app-view-transition[data-motion="forward"]::before,
+  .app-view-transition[data-motion="backward"]::before,
+  .site-header nav button[data-bloom="true"] {
+    animation: none !important;
+  }
+
+  .app-view-transition[data-motion="forward"] .browse-card,
+  .app-view-transition[data-motion="backward"] .browse-card {
+    animation: none !important;
+  }
+}
+
+@keyframes hanipick-reduced-view-fade {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .app-view-transition[data-motion="forward"]::before,
+  .app-view-transition[data-motion="backward"]::before {
+    background: color-mix(in srgb, var(--surface) 72%, transparent);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+  }
+}
+
+/* App-owned picker: native option popups ignore web styling on Windows. */
+.app-select {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.app-select-trigger {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 13px 0 14px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--line) 82%, white);
+  border-radius: 14px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.35)),
+    color-mix(in srgb, var(--surface) 91%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.86),
+    0 2px 7px rgba(34, 29, 23, 0.035);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 190ms ease,
+    background-color 190ms ease,
+    box-shadow 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.app-select-trigger > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-select-trigger > svg {
+  flex: 0 0 auto;
+  color: var(--muted);
+  opacity: 0.84;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.app-select-trigger:hover {
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--line));
+  background-color: color-mix(in srgb, var(--surface) 96%, var(--peach));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 5px 14px rgba(34, 29, 23, 0.06);
+}
+
+.app-select-trigger:active {
+  transform: scale(0.992);
+}
+
+.app-select-trigger:focus-visible {
+  border-color: color-mix(in srgb, var(--accent) 62%, white);
+  outline: 3px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  outline-offset: 2px;
+}
+
+.app-select[data-open="true"] .app-select-trigger {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--line));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent),
+    0 8px 22px rgba(45, 33, 26, 0.08);
+}
+
+.app-select[data-open="true"] .app-select-trigger > svg {
+  transform: rotate(180deg);
+}
+
+.app-select-menu {
+  position: fixed;
+  z-index: 10000;
+  box-sizing: border-box;
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  padding: 7px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid color-mix(in srgb, var(--line) 72%, white);
+  border-radius: 17px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(255, 250, 245, 0.92)),
+    var(--surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 18px 48px rgba(35, 30, 26, 0.19),
+    0 3px 9px rgba(35, 30, 26, 0.08);
+  color: var(--ink);
+  -webkit-backdrop-filter: blur(28px) saturate(155%);
+  backdrop-filter: blur(28px) saturate(155%);
+  animation: hanipick-select-open 190ms cubic-bezier(0.2, 0.82, 0.25, 1) both;
+  scrollbar-color: color-mix(in srgb, var(--muted) 28%, transparent) transparent;
+  scrollbar-width: thin;
+}
+
+.app-select-menu[data-placement="top"] {
+  transform-origin: bottom center;
+}
+
+.app-select-menu[data-placement="bottom"] {
+  transform-origin: top center;
+}
+
+.app-select-option {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 560;
+  cursor: pointer;
+  transition:
+    color 140ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.app-select-option.is-active {
+  background: color-mix(in srgb, var(--peach) 75%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.app-select-option.is-selected {
+  color: color-mix(in srgb, var(--accent) 86%, #532f21);
+  font-weight: 740;
+}
+
+.app-select-option.is-selected > svg {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.app-select-option:hover {
+  background: color-mix(in srgb, var(--peach) 83%, var(--surface));
+}
+
+.condition-select .app-select-trigger {
+  min-height: 46px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+
+.browse-sort-control {
+  width: 146px;
+}
+
+.browse-sort-control .app-select-trigger {
+  min-height: 36px;
+  padding: 0 25px 0 8px;
+  border-color: transparent;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  font-size: 12px;
+}
+
+.browse-sort-control .app-select-trigger > svg {
+  width: 14px;
+}
+
+.browse-sort-control .app-select-trigger:hover,
+.browse-sort-control[data-open="true"] .app-select-trigger {
+  border-color: color-mix(in srgb, var(--line) 76%, white);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.browse-select-wrap .app-select-trigger {
+  min-height: 43px;
+  border-radius: 12px;
+}
+
+.planner-select-control .app-select-trigger {
+  min-height: 45px;
+  border-radius: 12px;
+}
+
+:root[data-theme="dark"] .app-select-trigger {
+  border-color: color-mix(in srgb, var(--line) 90%, transparent);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025)),
+    color-mix(in srgb, var(--surface) 94%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 2px 7px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-theme="dark"] .app-select-menu {
+  border-color: rgba(255, 255, 255, 0.15);
+  background:
+    linear-gradient(145deg, rgba(47, 45, 43, 0.97), rgba(31, 30, 29, 0.96)),
+    var(--surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    0 18px 48px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-theme="dark"] .app-select-option.is-active,
+:root[data-theme="dark"] .app-select-option:hover {
+  background: color-mix(in srgb, var(--accent) 19%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+@keyframes hanipick-select-open {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+/* Every modal grows in place at the center, including on phones. */
+.modal-backdrop {
+  align-items: center !important;
+  justify-content: center !important;
+  padding: clamp(12px, 3vw, 32px) !important;
+  background: rgba(24, 23, 24, 0.34) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(132%) !important;
+  backdrop-filter: blur(16px) saturate(132%) !important;
+}
+
+.modal-backdrop .modal {
+  width: min(100%, 970px);
+  max-height: min(88dvh, 980px);
+  border-radius: clamp(22px, 2.5vw, 30px) !important;
+  transform-origin: center center !important;
+  animation: hanipick-modal-center-open 480ms
+    cubic-bezier(0.2, 0.84, 0.22, 1.12) both !important;
+  will-change: transform, opacity, filter;
+}
+
+.modal-backdrop .modal:not(.modal-wide) {
+  width: min(100%, 600px);
+}
+
+.modal-backdrop .modal-wide:has(.cooking-mode) {
+  width: min(100%, 1440px);
+  max-height: min(90dvh, 1100px);
+}
+
+.app-select-menu ~ .modal,
+.app-select-menu ~ .modal-backdrop {
+  animation: none;
+}
+
+@keyframes hanipick-modal-center-open {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale(0.88);
+  }
+  58% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1.018);
+  }
+  78% {
+    transform: scale(0.996);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .modal-backdrop {
+    padding: 12px !important;
+  }
+
+  .modal-backdrop .modal,
+  .modal-backdrop .modal-wide,
+  .modal-backdrop .modal-wide:has(.cooking-mode) {
+    width: 100%;
+    max-height: 88dvh;
+    border-radius: 24px !important;
+  }
+}
+
+/* On phones, put the recipe facts below the copy instead of over its last line. */
+@media (max-width: 760px) {
+  .recipe-modal .recipe-hero {
+    display: grid !important;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: stretch;
+    min-height: clamp(260px, 36dvh, 330px) !important;
+  }
+
+  .recipe-modal .recipe-hero-copy {
+    align-self: end;
+    width: 100%;
+    padding: 20px 16px 12px !important;
+  }
+
+  .recipe-modal .recipe-hero-copy p {
+    max-width: none;
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .recipe-modal .recipe-hero-facts {
+    position: relative !important;
+    inset: auto !important;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: auto;
+    margin: 0 10px 10px;
+  }
+
+  .recipe-modal .recipe-hero-facts > span {
+    min-width: 0;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 3px;
+  }
+
+  .recipe-modal .recipe-hero-facts strong,
+  .recipe-modal .recipe-hero-facts small {
+    white-space: nowrap;
+  }
+}
+
+/* App navigation changes pages without placing a fogged pane over the content. */
+.app-view-transition[data-motion="forward"],
+.app-view-transition[data-motion="backward"] {
+  animation: hanipick-view-switch 340ms cubic-bezier(0.22, 0.82, 0.24, 1) both !important;
+  filter: none !important;
+  will-change: opacity, transform;
+}
+
+.app-view-transition[data-motion="forward"]::before,
+.app-view-transition[data-motion="backward"]::before {
+  display: none !important;
+  content: none !important;
+  animation: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.site-header nav button[data-bloom="true"] { animation: none !important; will-change: auto; }
+
+@keyframes hanipick-view-switch {
+  0% { opacity: 0.84; transform: translateY(4px) scale(0.997); }
+  72% { opacity: 1; transform: translateY(-1px) scale(1.001); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Keep scrolling available while removing browser-drawn scrollbar tracks. */
+html, body, .app-shell, .app-shell > main, .app-view-transition, .modal-backdrop, .modal, .place-list, .app-select-menu {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar, body::-webkit-scrollbar, .app-shell::-webkit-scrollbar,
+.app-shell > main::-webkit-scrollbar, .app-view-transition::-webkit-scrollbar,
+.modal-backdrop::-webkit-scrollbar, .modal::-webkit-scrollbar, .place-list::-webkit-scrollbar,
+.app-select-menu::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* The clicked control becomes the modal's growth point; the backdrop stays clear. */
+.modal-backdrop {
+  background: rgba(24, 23, 24, 0.29) !important;
+  animation: hanipick-backdrop-in 280ms ease-out both;
+  -webkit-backdrop-filter: blur(7px) saturate(118%) !important;
+  backdrop-filter: blur(7px) saturate(118%) !important;
+}
+
+.modal-backdrop .modal {
+  transform-origin: var(--dialog-origin-x, 50%) var(--dialog-origin-y, 50%) !important;
+  animation: hanipick-modal-expand 460ms cubic-bezier(0.18, 0.86, 0.24, 1.08) both !important;
+  will-change: transform, opacity;
+}
+
+@keyframes hanipick-modal-expand {
+  0% { opacity: 0; filter: blur(7px); border-radius: 999px; transform: scale(0.08); }
+  58% { opacity: 1; filter: blur(0); border-radius: clamp(22px, 2.5vw, 30px); transform: scale(1.018); }
+  86% { transform: scale(0.998); }
+  100% { opacity: 1; filter: blur(0); border-radius: clamp(22px, 2.5vw, 30px); transform: scale(1); }
+}
+
+@keyframes hanipick-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Recipe sections change in place instead of stacking into one long mobile page. */
+.recipe-section-tabs {
+  position: sticky;
+  top: 82px;
+  z-index: 4;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  gap: 4px;
+  margin: 0 0 17px;
+  padding: 5px;
+  overflow-x: auto;
+  border: 1px solid color-mix(in srgb, var(--line) 74%, white 26%);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--glass) 90%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 6px 18px rgba(41, 33, 27, 0.065);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+  scrollbar-width: none;
+}
+
+.recipe-section-tabs::-webkit-scrollbar { display: none; }
+.recipe-section-tabs button {
+  display: inline-flex;
+  min-height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  transition: color 180ms ease, background 220ms ease, box-shadow 220ms ease, transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.recipe-section-tabs button:hover { color: var(--ink); transform: translateY(-1px); }
+.recipe-section-tabs button.is-active {
+  border-color: color-mix(in srgb, var(--line) 72%, white 28%);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.94), color-mix(in srgb, var(--surface) 90%, var(--peach)));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 3px 10px rgba(42, 32, 25, 0.09);
+  color: var(--ink);
+}
+.recipe-section-tabs button:focus-visible, .place-mobile-tabs button:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+
+.recipe-tab-panel { animation: recipe-panel-enter 300ms cubic-bezier(0.2, 0.82, 0.25, 1) both; }
+@keyframes recipe-panel-enter {
+  from { opacity: 0.55; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.recipe-overview-panel { display: grid; gap: 14px; margin-top: 4px; }
+.recipe-video-panel { display: grid; width: 100%; max-width: 980px; margin: 0 auto; }
+.recipe-overview-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.recipe-overview-notes > div {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--line) 75%, white 25%);
+  border-radius: 16px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--surface) 94%, white), color-mix(in srgb, var(--surface-2) 70%, transparent));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 6px 18px rgba(38, 29, 22, 0.045);
+}
+.recipe-overview-notes span { color: var(--accent); font-size: 11px; font-weight: 800; }
+.recipe-overview-notes p { margin: 6px 0 0; color: var(--ink); font-size: 13px; line-height: 1.6; }
+.recipe-tab-panel.recipe-columns { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+.recipe-tab-panel.recipe-columns .ingredients-panel, .recipe-tab-panel.recipe-columns .steps-panel { width: 100%; }
+
+/* Results get a mobile map/results/detail switch instead of a tall two-column stack. */
+.place-mobile-tabs { display: none; }
+
+.video-preview {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: #3c332d;
+  color: white;
+  cursor: pointer;
+  text-align: left;
+}
+.video-preview::after {
+  position: absolute;
+  inset: 30% 0 0;
+  background: linear-gradient(transparent, rgba(22, 17, 14, 0.48));
+  content: "";
+  pointer-events: none;
+}
+.video-preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 440ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.video-preview:hover img { transform: scale(1.035); }
+.video-preview:focus-visible { outline: 3px solid var(--ring); outline-offset: -4px; }
+.video-play-button {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 66px;
+  height: 66px;
+  place-items: center;
+  padding-left: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: inset 0 1px 0 white, 0 8px 28px rgba(0, 0, 0, 0.24);
+  color: #25211f;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), background 220ms ease;
+}
+.video-preview:hover .video-play-button { transform: scale(1.08); background: white; }
+.video-preview-label {
+  position: absolute;
+  z-index: 1;
+  bottom: 12px;
+  left: 13px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(28, 25, 22, 0.36);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Photo cards have a real edge, soft elevation, and a single restrained reflection. */
+.browse-card {
+  position: relative !important;
+  transform-style: preserve-3d;
+  box-shadow: 0 23px 48px rgba(49, 36, 25, 0.14), 0 4px 11px rgba(49, 36, 25, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(92, 65, 45, 0.08) !important;
+  transition: transform 480ms cubic-bezier(0.18, 0.8, 0.24, 1.04), box-shadow 480ms cubic-bezier(0.18, 0.8, 0.24, 1.04) !important;
+}
+.browse-card::after {
+  position: absolute;
+  z-index: 3;
+  inset: -55% -70%;
+  border-radius: inherit;
+  background: linear-gradient(112deg, transparent 42%, rgba(255, 255, 255, 0.02) 47%, rgba(255, 255, 255, 0.26) 50%, rgba(255, 255, 255, 0.02) 54%, transparent 60%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-32%) rotate(8deg);
+  transition: opacity 360ms ease, transform 680ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.browse-card-art { position: relative; }
+.browse-card-art::after {
+  position: absolute;
+  inset: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.36), inset 0 -18px 28px rgba(53, 37, 24, 0.08);
+  content: "";
+  pointer-events: none;
+}
+.browse-card .food-photo { padding: 0 !important; object-fit: cover !important; transform: scale(1.008); transition: transform 650ms cubic-bezier(0.2, 0.78, 0.24, 1) !important; }
+.browse-card-copy {
+  border-left: 1px solid color-mix(in srgb, var(--line) 72%, white 28%);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.52), transparent 42%), color-mix(in srgb, var(--surface) 90%, transparent) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), inset 0 -1px 0 rgba(77, 56, 39, 0.06);
+}
+@media (hover: hover) and (pointer: fine) {
+  .browse-card:hover {
+    transform: translateY(-5px) rotateX(0.6deg) scale(1.003) !important;
+    box-shadow: 0 32px 58px rgba(49, 36, 25, 0.19), 0 7px 16px rgba(49, 36, 25, 0.1), inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(92, 65, 45, 0.08) !important;
+  }
+  .browse-card:hover::after { opacity: 1; transform: translateX(30%) rotate(8deg); }
+  .browse-card:hover .food-photo { transform: scale(1.035); }
+}
+:root[data-theme="dark"] .browse-card { box-shadow: 0 20px 48px rgba(0, 0, 0, 0.34), 0 4px 12px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important; }
+
+@media (max-width: 700px) {
+  .modal-backdrop .modal, .modal-backdrop .modal-wide, .modal-backdrop .recipe-modal {
+    width: calc(100vw - 20px) !important;
+    max-height: calc(100dvh - 20px) !important;
+    border-radius: 23px !important;
+  }
+  .recipe-modal .recipe-content { padding: 13px !important; }
+  .recipe-modal .recipe-hero { min-height: clamp(205px, 30dvh, 255px) !important; margin-bottom: 13px; border-radius: 19px; }
+  .recipe-modal .recipe-hero-copy { padding: 18px 16px 86px; }
+  .recipe-modal .recipe-hero-copy p { max-width: 38ch; font-size: 14px; }
+  .recipe-modal .recipe-hero-facts { right: 10px; bottom: 10px; left: 10px; }
+  .recipe-modal .recipe-hero-facts > span { padding: 7px 3px; }
+  .recipe-modal .recipe-toolbar { min-height: 0; gap: 10px; padding: 0 0 10px; }
+  .recipe-modal .recipe-toolbar p { font-size: 12px !important; }
+  .recipe-section-tabs { position: sticky; top: 71px; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 12px; border-radius: 14px; }
+  .recipe-section-tabs button { min-height: 39px; padding-inline: 5px; font-size: 12px; white-space: nowrap; }
+  .recipe-overview-notes { grid-template-columns: minmax(0, 1fr); }
+  .recipe-overview-notes > div { padding: 11px 13px; }
+  .recipe-tab-panel.recipe-columns { display: block; }
+  .recipe-tab-panel.recipe-columns .ingredients-panel, .recipe-tab-panel.recipe-columns .steps-panel { padding: 15px; border-radius: 17px; }
+
+  .places-content[data-mobile-view] .place-mobile-tabs {
+    position: sticky;
+    top: 68px;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    margin: 0 0 12px;
+    padding: 4px;
+    border: 1px solid color-mix(in srgb, var(--line) 72%, white 28%);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--glass) 92%, transparent);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 6px 16px rgba(38, 31, 25, 0.06);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+  .place-mobile-tabs button {
+    display: flex;
+    min-width: 0;
+    min-height: 39px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 6px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 750;
+  }
+  .place-mobile-tabs button.is-active {
+    border-color: color-mix(in srgb, var(--line) 68%, white 32%);
+    background: color-mix(in srgb, var(--surface) 94%, var(--peach));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 8px rgba(42, 32, 25, 0.08);
+    color: var(--ink);
+  }
+  .place-mobile-tabs button span { display: inline-grid; min-width: 19px; height: 19px; place-items: center; border-radius: 10px; background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent); font-size: 10px; }
+  .places-grid { display: block !important; min-height: 0 !important; }
+  .places-grid[data-mobile-view="map"] .place-list, .places-grid[data-mobile-view="detail"] { display: none !important; }
+  .places-grid[data-mobile-view="results"] .map-wrap { display: none !important; }
+  .places-grid[data-mobile-view="map"] .map-wrap { display: block !important; height: min(42dvh, 340px); min-height: 260px; }
+  .places-grid[data-mobile-view="map"] .leaflet-map { height: 100%; min-height: 260px; }
+  .places-grid[data-mobile-view="results"] .place-list { display: grid; max-height: min(47dvh, 430px); overflow-y: auto; }
+  .places-content[data-mobile-view="map"] .place-detail, .places-content[data-mobile-view="results"] .place-detail { display: none !important; }
+  .places-content[data-mobile-view="detail"] .place-detail { display: grid !important; }
+  .places-content[data-mobile-view="map"] .scope-note, .places-content[data-mobile-view="detail"] .scope-note { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-view-transition[data-motion="forward"], .app-view-transition[data-motion="backward"],
+  .modal-backdrop, .modal-backdrop .modal, .recipe-tab-panel, .recipe-section-tabs button, .browse-card, .browse-card .food-photo {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Photo-led detail surfaces for cooking and nearby-place decisions. */
+.recipe-content {
+  padding: clamp(18px, 2.1vw, 32px) !important;
+}
+
+.recipe-hero {
+  position: relative;
+  display: flex;
+  min-height: clamp(250px, 25vw, 350px);
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  margin: 0 0 22px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 25px;
+  background:
+    radial-gradient(ellipse at 72% 12%, rgba(255, 218, 167, 0.5), transparent 38%),
+    linear-gradient(135deg, #48372e, #9d6b48 55%, #e8b58c);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 22px 54px rgba(54, 37, 25, 0.2),
+    0 4px 12px rgba(54, 37, 25, 0.08);
+}
+
+.recipe-hero-image,
+.recipe-hero-shade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.recipe-hero-image {
+  object-fit: cover;
+  object-position: center 48%;
+  transform: scale(1.015);
+  transition: transform 900ms cubic-bezier(0.18, 0.78, 0.23, 1);
+}
+
+.recipe-hero:hover .recipe-hero-image {
+  transform: scale(1.045);
+}
+
+.recipe-hero-shade {
+  z-index: 0;
+  background:
+    linear-gradient(90deg, rgba(18, 23, 20, 0.78) 0%, rgba(18, 23, 20, 0.53) 34%, rgba(18, 23, 20, 0.08) 78%),
+    linear-gradient(0deg, rgba(18, 23, 20, 0.42), transparent 58%);
+  pointer-events: none;
+}
+
+.recipe-hero::after {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: inherit;
+  background: linear-gradient(122deg, rgba(255, 255, 255, 0.16), transparent 31% 78%, rgba(255, 255, 255, 0.1));
+  content: "";
+  pointer-events: none;
+}
+
+.recipe-hero-copy {
+  position: relative;
+  z-index: 2;
+  width: min(58%, 690px);
+  padding: clamp(24px, 3.4vw, 48px);
+  color: #fff;
+}
+
+.recipe-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 999px;
+  background: rgba(24, 25, 24, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  backdrop-filter: blur(14px) saturate(135%);
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.015em;
+}
+
+.recipe-hero-copy p {
+  max-width: 620px;
+  margin: 13px 0 0;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: clamp(16px, 1.55vw, 21px);
+  font-weight: 560;
+  letter-spacing: -0.025em;
+  line-height: 1.55;
+  text-wrap: pretty;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.22);
+}
+
+.recipe-hero-facts {
+  position: absolute;
+  z-index: 2;
+  right: clamp(18px, 2.4vw, 34px);
+  bottom: clamp(18px, 2.4vw, 34px);
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  padding: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 19px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.11)),
+    rgba(27, 29, 28, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 12px 32px rgba(0, 0, 0, 0.18);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  backdrop-filter: blur(24px) saturate(145%);
+  color: white;
+}
+
+.recipe-hero-facts > span {
+  display: flex;
+  min-width: 112px;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border-radius: 13px;
+}
+
+.recipe-hero-facts > span + span {
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.recipe-hero-facts > span > svg {
+  flex: none;
+  color: #fff2df;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.2));
+}
+
+.recipe-hero-facts > span > span {
+  display: grid;
+  gap: 2px;
+}
+
+.recipe-hero-facts strong {
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.recipe-hero-facts small {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.recipe-toolbar {
+  min-height: 46px;
+  margin: 0 0 10px !important;
+  padding: 0 2px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+}
+
+.recipe-toolbar p {
+  font-size: 14px !important;
+}
+
+.recipe-guidance-card {
+  border-color: color-mix(in srgb, var(--line) 74%, white 26%) !important;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--surface) 94%, white), color-mix(in srgb, var(--surface-2) 72%, transparent)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    0 10px 26px rgba(42, 32, 24, 0.055) !important;
+}
+
+.recipe-guidance-card ul,
+.recipe-guidance-card p {
+  font-size: 14px !important;
+  line-height: 1.75 !important;
+}
+
+.recipe-columns {
+  gap: clamp(16px, 2vw, 30px) !important;
+}
+
+.ingredients-panel,
+.steps-panel {
+  min-width: 0;
+  padding: clamp(18px, 2vw, 26px);
+  border: 1px solid color-mix(in srgb, var(--line) 72%, white 28%);
+  border-radius: 22px;
+  background:
+    linear-gradient(150deg, color-mix(in srgb, var(--surface) 97%, white), color-mix(in srgb, var(--surface-2) 76%, transparent));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.84),
+    0 14px 34px rgba(43, 32, 23, 0.055);
+}
+
+.ingredient {
+  min-height: 48px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.82, 0.23, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.ingredient:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--line));
+  box-shadow: 0 7px 17px rgba(43, 32, 23, 0.07);
+}
+
+.steps li {
+  padding-bottom: 25px;
+}
+
+.steps li > span {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 5px 13px rgba(168, 83, 54, 0.12);
+}
+
+.places-content {
+  padding: clamp(18px, 2.1vw, 30px) !important;
+}
+
+.places-intro {
+  align-items: center !important;
+  margin-bottom: 18px !important;
+}
+
+.places-intro-feature {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 15px;
+}
+
+.places-intro-feature > img {
+  width: 88px;
+  height: 74px;
+  flex: none;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 9px 22px rgba(45, 34, 24, 0.15);
+}
+
+.places-intro-feature > div {
+  min-width: 0;
+}
+
+.places-intro p {
+  max-width: 760px;
+  margin-top: 5px !important;
+  font-size: 14px !important;
+}
+
+.places-source-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  min-height: 37px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--line) 75%, white 25%);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 76%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 12px rgba(31, 28, 25, 0.05);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.place-tools {
+  align-items: center;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--line) 76%, white 24%);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.76), 0 8px 20px rgba(34, 30, 25, 0.045);
+}
+
+.place-type {
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--line) 74%, white 26%);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--surface-2) 76%, transparent);
+}
+
+.place-type button {
+  min-height: 40px;
+  border-radius: 10px;
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.82, 0.23, 1),
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease;
+}
+
+.place-type button:active {
+  transform: scale(0.97);
+}
+
+.place-type .active {
+  background: color-mix(in srgb, var(--surface) 94%, white) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 3px 10px rgba(36, 33, 29, 0.1) !important;
+}
+
+.locate-button {
+  min-height: 44px;
+  border-radius: 13px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 5px 14px rgba(36, 33, 29, 0.06);
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.82, 0.23, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.locate-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  box-shadow: 0 9px 19px rgba(36, 33, 29, 0.1);
+}
+
+.address-form {
+  margin: 16px 0 19px !important;
+}
+
+.address-form > div {
+  min-height: 54px;
+  border-radius: 15px;
+  box-shadow: inset 0 1px 2px rgba(35, 30, 24, 0.045), 0 7px 18px rgba(35, 30, 24, 0.045);
+}
+
+.address-form input {
+  min-height: 42px;
+  font-size: 15px !important;
+}
+
+.address-form button {
+  min-height: 42px;
+  padding-inline: 22px;
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.address-form button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 15px rgba(31, 44, 36, 0.18);
+}
+
+.map-wrap {
+  border-radius: 21px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 16px 34px rgba(29, 38, 32, 0.1);
+}
+
+.place-list {
+  gap: 9px;
+  padding: 2px 3px 6px 2px;
+  scrollbar-color: color-mix(in srgb, var(--muted) 35%, transparent) transparent;
+  scrollbar-width: thin;
+}
+
+.place-item {
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 4px 12px rgba(35, 30, 24, 0.045);
+  transition:
+    transform 230ms cubic-bezier(0.2, 0.82, 0.23, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.place-item:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 24px rgba(35, 30, 24, 0.1);
+}
+
+.place-item.selected {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--line));
+  background: linear-gradient(145deg, color-mix(in srgb, var(--peach) 68%, var(--surface)), var(--surface));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 20px rgba(168, 83, 54, 0.12);
+}
+
+.place-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 10px rgba(26, 38, 31, 0.16);
+  font-size: 12px;
+}
+
+.place-main strong {
+  font-size: 15px !important;
+  letter-spacing: -0.02em;
+}
+
+.place-main small,
+.place-meta {
+  font-size: 12px !important;
+  line-height: 1.55;
+}
+
+.place-detail {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(210px, 0.72fr) minmax(0, 1.7fr) auto;
+  align-items: center;
+  gap: 18px;
+  overflow: hidden;
+  margin-top: 18px !important;
+  padding: clamp(17px, 2vw, 24px) !important;
+  border: 1px solid color-mix(in srgb, var(--line) 65%, white 35%) !important;
+  border-radius: 22px !important;
+  background:
+    radial-gradient(90% 145% at 0% 0%, color-mix(in srgb, var(--peach) 65%, transparent), transparent 64%),
+    linear-gradient(135deg, color-mix(in srgb, var(--surface) 96%, white), color-mix(in srgb, var(--surface-2) 78%, transparent)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.42),
+    0 17px 38px rgba(38, 30, 23, 0.08) !important;
+}
+
+.place-detail::before {
+  position: absolute;
+  inset: 0 12% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.98), transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.place-detail-heading {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 13px;
+}
+
+.place-detail-mark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 16px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 87%, white), var(--accent));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.54), 0 8px 18px color-mix(in srgb, var(--accent) 24%, transparent);
+  color: white;
+}
+
+.place-detail-heading > div {
+  min-width: 0;
+}
+
+.place-detail h3 {
+  overflow-wrap: anywhere;
+  margin: 4px 0 0 !important;
+  font-size: clamp(18px, 1.5vw, 23px) !important;
+  line-height: 1.25;
+}
+
+.place-detail-loading {
+  display: inline-block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.place-detail-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.place-detail-field {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--line) 74%, white 26%);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 79%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.84);
+}
+
+.place-detail-field > svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.place-detail-field > span {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.place-detail-field small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.place-detail-field strong {
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.place-detail-empty {
+  align-self: center;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px !important;
+}
+
+.detail-links {
+  display: grid !important;
+  align-content: center;
+  gap: 7px !important;
+  min-width: 142px;
+  margin: 0 !important;
+}
+
+.detail-links a {
+  min-height: 40px;
+  justify-content: center;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--line) 72%, white 28%);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 83%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 4px 11px rgba(32, 28, 24, 0.05);
+  color: var(--ink) !important;
+  font-size: 12px !important;
+  transition: transform 190ms ease, box-shadow 190ms ease, border-color 190ms ease;
+}
+
+.detail-links a:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  box-shadow: 0 8px 18px rgba(32, 28, 24, 0.1);
+}
+
+.map-directions {
+  display: grid;
+  gap: 7px;
+  width: 100%;
+  margin-bottom: 2px;
+}
+
+.map-directions > strong {
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.map-directions-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.map-directions-buttons a {
+  min-height: 40px;
+  flex: 1 1 125px;
+  justify-content: center;
+  text-align: center;
+}
+
+.map-policy {
+  font-size: 12px !important;
+}
+
+@media (max-width: 900px) {
+  .recipe-hero {
+    min-height: 330px;
+  }
+
+  .recipe-hero-copy {
+    width: 100%;
+    padding: 26px 24px 116px;
+  }
+
+  .recipe-hero-facts {
+    right: 15px;
+    bottom: 15px;
+    left: 15px;
+    justify-content: space-between;
+  }
+
+  .recipe-hero-facts > span {
+    min-width: 0;
+    flex: 1;
+    justify-content: center;
+    padding: 8px 5px;
+  }
+
+  .place-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .place-detail-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detail-links {
+    display: flex !important;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .recipe-content,
+  .places-content {
+    padding: 15px !important;
+  }
+
+  .recipe-hero {
+    min-height: 355px;
+    border-radius: 20px;
+  }
+
+  .recipe-hero-shade {
+    background:
+      linear-gradient(0deg, rgba(18, 23, 20, 0.82), rgba(18, 23, 20, 0.1) 88%),
+      linear-gradient(90deg, rgba(18, 23, 20, 0.18), transparent 84%);
+  }
+
+  .recipe-hero-copy {
+    padding: 24px 19px 120px;
+  }
+
+  .recipe-hero-copy p {
+    font-size: 16px;
+  }
+
+  .recipe-hero-facts {
+    gap: 0;
+    padding: 5px;
+    border-radius: 15px;
+  }
+
+  .recipe-hero-facts > span {
+    gap: 6px;
+    padding: 8px 4px;
+  }
+
+  .recipe-hero-facts > span > svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .recipe-hero-facts strong {
+    font-size: 12px;
+  }
+
+  .recipe-hero-facts small {
+    font-size: 10px;
+  }
+
+  .recipe-guidance-grid,
+  .recipe-columns {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .ingredients-panel,
+  .steps-panel {
+    padding: 17px;
+    border-radius: 18px;
+  }
+
+  .places-intro {
+    align-items: flex-start !important;
+    flex-direction: column;
+  }
+
+  .places-intro-feature {
+    gap: 11px;
+  }
+
+  .places-intro-feature > img {
+    width: 70px;
+    height: 64px;
+    border-radius: 13px;
+  }
+
+  .places-source-chip {
+    min-height: 32px;
+    margin-left: 81px;
+    font-size: 11px;
+  }
+
+  .place-tools {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 9px;
+  }
+
+  .place-type {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .place-type button {
+    padding-inline: 8px;
+  }
+
+  .locate-button {
+    justify-content: center;
+  }
+
+  .place-detail-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail-links a {
+    flex: 1 1 145px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recipe-hero-image,
+  .ingredient,
+  .place-item,
+  .place-type button,
+  .locate-button,
+  .address-form button,
+  .detail-links a {
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-select-menu {
+    animation: none;
+  }
+
+  .modal-backdrop .modal {
+    animation: hanipick-modal-fade 140ms ease-out both !important;
+  }
+
+  @keyframes hanipick-modal-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+/* Keep dialogs in a true viewport layer, outside clipped app transitions. */
+.modal-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1200 !important;
+  display: grid !important;
+  place-items: center !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: clamp(20px, 3vw, 40px) !important;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.modal-backdrop > .modal {
+  width: min(100%, 640px) !important;
+  max-height: calc(100dvh - 80px) !important;
+  margin: auto;
+}
+
+.modal-backdrop > .modal-wide {
+  width: min(100%, 1440px) !important;
+  max-height: min(1120px, calc(100dvh - 80px)) !important;
+}
+
+@media (max-width: 900px) {
+  .modal-backdrop > .modal-wide {
+    width: min(100%, 1120px) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .modal-backdrop {
+    padding: 12px !important;
+  }
+
+  .modal-backdrop > .modal,
+  .modal-backdrop > .modal-wide {
+    width: 100% !important;
+    max-height: calc(100dvh - 24px) !important;
+    border-radius: 24px !important;
+  }
+}

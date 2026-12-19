@@ -1,0 +1,677 @@
+[
+  {
+    "id": "kimchi-jjigae",
+    "name": "김치찌개",
+    "category": "한식",
+    "description": "잘 익은 김치와 두부를 보글보글 끓인 든든한 찌개",
+    "price": 9500,
+    "minutes": 25,
+    "spicy": 2,
+    "meat": true,
+    "situations": [
+      "혼밥",
+      "가족 식사"
+    ],
+    "hasRecipe": true,
+    "visual": "soup",
+    "image": "/images/food/illustrations/kimchi-jjigae.webp"
+  },
+  {
+    "id": "seolleongtang",
+    "name": "설렁탕",
+    "category": "한식",
+    "description": "뽀얀 사골 국물에 고기와 파를 곁들인 따뜻한 한 그릇",
+    "price": 12000,
+    "minutes": 20,
+    "spicy": 0,
+    "meat": true,
+    "situations": [
+      "혼밥",
+      "가족 식사"
+    ],
+    "hasRecipe": true,
+    "visual": "soup",
+    "image": "/images/food/illustrations/seolleongtang.webp"
+  },
+  {
+    "id": "gamjatang",
+    "name": "감자탕",
+    "category": "한식",
+    "description": "부드러운 등뼈와 감자를 얼큰한 국물에 끓였어요",
+    "price": 15000,
+    "minutes": 90,
+    "spicy": 2,
+    "meat": true,
+    "situations": [
+      "가족 식사",
+      "친구와 함께"
+    ],
+    "hasRecipe": true,
+    "visual": "soup",
+    "image": "/images/food/illustrations/gamjatang.webp"
+  },
+  {
+    "id": "bossam",
+    "name": "보쌈",
+    "category": "한식",
+    "description": "촉촉하게 삶은 돼지고기를 쌈 채소와 함께 먹어요",
+    "price": 16000,
+    "minutes": 70,
+    "spicy": 0,
+    "meat": true,
+    "situations": [
+      "가족 식사",
+      "친구와 함께"
+    ],
+    "hasRecipe": true,
+    "visual": "grill",
+    "image": "/images/food/illustrations/bossam.webp"
+  },
+  {
+    "id": "dakbokkeumtang",
+    "name": "닭볶음탕",
+    "category": "한식",
+    "description": "닭고기와 감자를 매콤한 양념 국물에 익혀요",
+    "price": 15000,
+    "minutes": 50,
+    "spicy": 2,
+    "meat": true,
+    "situations": [
+      "가족 식사",
+      "친구와 함께"
+    ],
+    "hasRecipe": true,
+    "visual": "soup",
+    "image": "/images/food/illustrations/dakbokkeumtang.webp"
+  },
+  {
+    "id": "ojingeo-bokkeum",
+    "name": "오징어볶음",
+    "category": "한식",
+    "description": "쫄깃한 오징어와 채소를 매콤하게 볶은 밥반찬",
+    "price": 12000,
+    "minutes": 25,
+    "spicy": 3,
+    "meat": false,
+    "situations": [
+      "혼밥",
+      "가족 식사"
+    ],
+    "hasRecipe": true,
+    "visual": "seafood",
+    "image": "/images/food/illustrations/ojingeo-bokkeum.webp"
+  },
+  {
+    "id": "gyeran-jjim",
+    "name": "폭탄 계란찜",
+    "category": "한식",
+    "description": "몽글몽글 부풀어 오른 부드러운 달걀찜",
+    "price": 7000,
+    "minutes": 15,
+    "spicy": 0,
+    "meat": false,
+    "situations": [
+      "혼밥",
+      "가족 식사",
+      "간단한 간식"
+    ],
+    "hasRecipe": true,
+    "visual": "bowl",
+    "image": "/images/food/illustrations/gyeran-jjim.webp"
+  },
+  {
+    "id": "wonton-soup",
+    "name": "완탕 수프",
+    "category": "중식",
+    "description": "새우와 고기를 넣은 작은 완탕을 맑은 국물에 담았어요",
+    "price": 11000,
+    "minutes": 25,
+    "spicy": 0,
+    "meat": true,
+    "situations": [
+      "혼밥",
+      "가족 식사"
+    ],
+    "hasRecipe": true,
+    "visual": "soup",
+    "image": "/images/food/illustrations/wonton-soup.webp"
+  },
+  {
+    "id": "yangjangpi",
+    "name": "양장피",
+    "category": "중식",
+    "description": "해파리와 채소, 고기를 겨자 소스에 버무려 먹어요",
+    "price": 24000,
+    "minutes": 30,
+    "spicy": 1,
+    "meat": true,
+    "situations": [
+      "가족 식사",
+      "친구와 함께"
+    ],
+    "hasRecipe": true,
+    "visual": "greens",
+    "image": "/images/food/illustrations/yangjangpi.webp"
+  },
+  {
+    "id": "kung-pao-chicken",
+    "name": "궁보계정",
+    "category": "중식",
+    "description": "닭고기와 땅콩을 새콤달콤한 고추 소스에 볶았어요",
+    "price": 16000,
+    "minutes": 25,
+    "spicy": 1,
+    "meat": true,
+    "situations": [
+      "혼밥",
+      "가족 식사"
+    ],
+    "hasRecipe": true,
+    "visual": "grill",
+    "image": "/images/food/illustrations/kung-pao-chicken.webp"
+  },
+  {
+    "id": "mala-xiangguo",
+    "name": "마라샹궈",
+    "category": "중식",
+    "description": "고기와 채소를 얼얼한 마라 소스에 볶아 낸 요리",
+    "price": 17000,
+    "minutes": 30,
+    "spicy": 3,
+    "meat": true,
+    "situations": [
+      "혼밥",
+      "친구와 함께"
+    ],
+    "hasRecipe": true,
+    "visual": "grill",
+    "image": "/images/food/illustrations/mala-xiangguo.webp"
+  },
+  {
+    "id": "gyudon",
+    "name": "규동",
+    "category": "일식",
+    "description": "얇은 소고기와 양파를 달큰한 간장 국물에 익혀 밥에 얹어요",
+    "price": 11000,
+    "minutes": 20,
+    "spicy": 0,
+    "meat": true,
+    "situations": [
+      "혼밥",
+      "가족 식사"
+    ],
+    "hasRecipe": true,
+    "visual": "bowl",
+    "image": "/images/food/illustrations/gyudon.webp"
+  },
+  {
+    "id": "tendon",
+    "name": "텐동",
+    "category": "일식",
+    "description": "바삭한 새우와 채소 튀김을 밥 위에 올린 덮밥",
+    "price": 14000,
+    "minutes": 25,
+    "spicy": 0,
+    "meat": false,
+    "situations": [
+      "혼밥",
+      "가족 식사"
+    ],
+    "hasRecipe": true,
+    "visual": "bowl",
+    "image": "/images/food/illustrations/tendon.webp"
+  },
+  {
+    "id": "yakitori",
+    "name": "야키토리",
+    "category": "일식",
+    "description": "닭고기와 대파를 꼬치에 꿰어 달콤한 간장에 구웠어요",
+    "price": 13000,
+    "minutes": 25,
+    "spicy": 0,
+    "meat": true,
+    "situations": [
+      "간단한 간식",
+      "친구와 함께"
+    ],
+    "hasRecipe": true,
+    "visual": "grill",
+    "image": "/images/food/illustrations/yakitori.webp"
+  },
+  {
+    "id": "okonomiyaki",
+    "name": "오코노미야키",
+    "category": "일식",
+    "description": "양배추가 듬뿍 든 일본식 부침개에 소스를 뿌려요",
+    "price": 13000,
+    "minutes": 30,
+    "spicy": 0,
+    "meat": true,
+    "situations": [
+      "가족 식사",
+      "친구와 함께"
+    ],
+    "hasRecipe": true,
+    "visual": "flatbread",
+    "image": "/images/food/illustrations/okonomiyaki.webp"
+  },
+  {
+    "id": "carbonara",
+    "name": "까르보나라",
+    "category": "양식",
+    "description": "달걀과 치즈, 베이컨으로 부드럽게 버무린 파스타",
+    "price": 14000,
+    "minutes": 25,
+    "spicy": 0,
+    "meat": true,
+    "situations": [
+      "혼밥",
+      "가족 식사"
+    ],
+    "hasRecipe": true,
+    "visual": "pasta",
+    "image": "/images/food/illustrations/carbonara.webp"
+  },
+  {
+    "id": "clam-chowder",
+    "name": "클램 차우더",
+    "category": "양식",
+    "description": "조개와 감자를 우유 국물에 포근하게 끓인 수프",
+    "price": 11000,
+    "minutes": 35,
+    "spicy": 0,
+    "meat": false,
+    "situations": [
+      "혼밥",
+      "가족 식사"
+    ],
+    "hasRecipe": true,
+    "visual": "soup",
+    "image": "/images/food/illustrations/clam-chowder.webp"
+  },
+  {
+    "id": "fish-and-chips",
+    "name": "피시 앤 칩스",
+    "category": "양식",
+    "description": "바삭한 흰살생선 튀김과 두툼한 감자튀김",
+    "price": 16000,
+    "minutes": 40,
+    "spicy": 0,
+    "meat": false,
+    "situations": [
+      "혼밥",
+      "친구와 함께"
+    ],
+    "hasRecipe": true,
+    "visual": "seafood",
+    "image": "/images/food/illustrations/fish-and-chips.webp"
+  },
+  {
+    "id": "chicken-parmesan",
+    "name": "치킨 파르미자나",
+    "category": "양식",
+    "description": "토마토소스와 치즈를 얹어 구운 닭고기 요리",
+    "price": 17000,
+    "minutes": 45,
+    "spicy": 0,
+    "meat": true,
+    "situations": [
+      "가족 식사",
+      "친구와 함께"
+    ],
+    "hasRecipe": true,
+    "visual": "grill",
+    "image": "/images/food/illustrations/chicken-parmesan.webp"
+  },
+  {
+    "id": "hotteok",
+    "name": "꿀호떡",
+    "category": "분식",
+    "description": "따끈한 반죽 속에 달콤한 흑설탕과 견과가 들어 있어요",
+    "price": 3000,
+    "minutes": 20,
+    "spicy": 0,
+    "meat": false,
+    "situations": [
+      "간단한 간식"
+    ],
+    "hasRecipe": true,
+    "visual": "flatbread",
+    "image": "/images/food/illustrations/hotteok.webp"
+  },
+  {
+    "id": "bungeoppang",
+    "name": "붕어빵",
+    "category": "분식",
+    "description": "붕어 모양 반죽 안에 따뜻한 팥소를 채워 구웠어요",
+    "price": 2500,
+    "minutes": 20,
+    "spicy": 0,
+    "meat": false,
+    "situations": [
+      "간단한 간식"
+    ],
+    "hasRecipe": true,
+    "visual": "dessert",
+    "image": "/images/food/illustrations/bungeoppang.webp"
+  },
+  {
+    "id": "sundae-bokkeum",
+    "name": "순대볶음",
+    "category": "분식",
+    "description": "순대와 채소를 고추장 양념에 볶은 매콤한 메뉴",
+    "price": 10000,
+    "minutes": 25,
+    "spicy": 2,
+    "meat": true,
+    "situations": [
+      "혼밥",
+      "친구와 함께"
+    ],
+    "hasRecipe": true,
+    "visual": "grill",
+    "image": "/images/food/illustrations/sundae-bokkeum.webp"
+  },
+  {
+    "id": "corn-cheese",
+    "name": "콘치즈",
+    "category": "분식",
+    "description": "옥수수 알갱이 위에 치즈를 녹여 고소하게 만들어요",
+    "price": 8500,
+    "minutes": 15,
+    "spicy": 0,
+    "meat": false,
+    "situations": [
+      "간단한 간식",
+      "친구와 함께"
+    ],
+    "hasRecipe": true,
+    "visual": "bowl",
+    "image": "/images/food/illustrations/corn-cheese.webp"
+  },
+  {
+    "id": "chicken-wings",
+    "name": "바삭한 치킨윙",
+    "category": "패스트푸드",
+    "description": "작은 닭 날개를 노릇하게 익혀 소스에 버무렸어요",
+    "price": 13000,
+    "minutes": 35,
+    "spicy": 1,
+    "meat": true,
+    "situations": [
+      "간단한 간식",
+      "친구와 함께"
+    ],
+    "hasRecipe": true,
+    "visual": "grill",
+    "image": "/images/food/illustrations/chicken-wings.webp"
+  },
+  {
+    "id": "chicken-tenders",
+    "name": "치킨 텐더",
+    "category": "패스트푸드",
+    "description": "닭가슴살을 길게 잘라 바삭한 옷을 입혀 구웠어요",
+    "price": 9000,
+    "minutes": 25,
+    "spicy": 0,
+    "meat": true,
+    "situations": [
+      "혼밥",
+      "간단한 간식"
+    ],
+    "hasRecipe": true,
+    "visual": "grill",
+    "image": "/images/food/illustrations/chicken-tenders.webp"
+  },
+  {
+    "id": "souffle-pancake",
+    "name": "수플레 팬케이크",
+    "category": "디저트",
+    "description": "폭신하게 부푼 팬케이크에 과일과 크림을 곁들여요",
+    "price": 12000,
+    "minutes": 30,
+    "spicy": 0,
+    "meat": false,
+    "situations": [
+      "간단한 간식",
+      "친구와 함께"
+    ],
+    "hasRecipe": true,
+    "visual": "dessert",
+    "image": "/images/food/illustrations/souffle-pancake.webp"
+  },
+  {
+    "id": "egg-pudding",
+    "name": "달걀 푸딩",
+    "category": "디저트",
+    "description": "달걀과 우유를 부드럽게 굳힌 촉촉한 푸딩",
+    "price": 4500,
+    "minutes": 50,
+    "spicy": 0,
+    "meat": false,
+    "situations": [
+      "간단한 간식"
+    ],
+    "hasRecipe": true,
+    "visual": "dessert",
+    "image": "/images/food/illustrations/egg-pudding.webp"
+  },
+  {
+    "id": "doner-kebab",
+    "name": "도너 케밥",
+    "category": "중동·아랍",
+    "description": "향신료에 익힌 고기와 아삭한 채소를 빵에 감싸 먹어요",
+    "price": 13000,
+    "minutes": 25,
+    "spicy": 1,
+    "meat": true,
+    "situations": [
+      "혼밥",
+      "간단한 간식"
+    ],
+    "hasRecipe": true,
+    "visual": "sandwich",
+    "image": "/images/food/illustrations/doner-kebab.webp"
+  },
+  {
+    "id": "falafel-bowl",
+    "name": "팔라펠 볼",
+    "category": "중동·아랍",
+    "description": "병아리콩 튀김과 채소, 소스를 한 그릇에 담아요",
+    "price": 12000,
+    "minutes": 35,
+    "spicy": 0,
+    "meat": false,
+    "situations": [
+      "혼밥",
+      "가족 식사"
+    ],
+    "hasRecipe": true,
+    "visual": "bowl",
+    "image": "/images/food/illustrations/falafel-bowl.webp"
+  },
+  {
+    "id": "shakshuka",
+    "name": "샥슈카",
+    "category": "중동·아랍",
+    "description": "토마토와 파프리카 소스에 달걀을 익힌 따뜻한 요리",
+    "price": 12000,
+    "minutes": 30,
+    "spicy": 1,
+    "meat": false,
+    "situations": [
+      "혼밥",
+      "가족 식사"
+    ],
+    "hasRecipe": true,
+    "visual": "soup",
+    "image": "/images/food/illustrations/shakshuka.webp"
+  },
+  {
+    "id": "hummus-plate",
+    "name": "후무스 플레이트",
+    "category": "중동·아랍",
+    "description": "부드러운 병아리콩 딥을 빵과 생채소에 곁들여요",
+    "price": 9000,
+    "minutes": 15,
+    "spicy": 0,
+    "meat": false,
+    "situations": [
+      "간단한 간식",
+      "친구와 함께"
+    ],
+    "hasRecipe": true,
+    "visual": "greens",
+    "image": "/images/food/illustrations/hummus-plate.webp"
+  },
+  {
+    "id": "paella",
+    "name": "해산물 파에야",
+    "category": "유럽·지중해",
+    "description": "해산물과 향긋한 밥을 넓은 팬에 함께 익혀요",
+    "price": 18000,
+    "minutes": 45,
+    "spicy": 0,
+    "meat": false,
+    "situations": [
+      "가족 식사",
+      "친구와 함께"
+    ],
+    "hasRecipe": true,
+    "visual": "bowl",
+    "image": "/images/food/illustrations/paella.webp"
+  },
+  {
+    "id": "ratatouille",
+    "name": "라타투이",
+    "category": "유럽·지중해",
+    "description": "가지와 토마토, 애호박을 허브 향에 천천히 익혀요",
+    "price": 12000,
+    "minutes": 45,
+    "spicy": 0,
+    "meat": false,
+    "situations": [
+      "혼밥",
+      "가족 식사"
+    ],
+    "hasRecipe": true,
+    "visual": "greens",
+    "image": "/images/food/illustrations/ratatouille.webp"
+  },
+  {
+    "id": "moussaka",
+    "name": "무사카",
+    "category": "유럽·지중해",
+    "description": "가지와 고기 소스, 부드러운 크림을 겹쳐 구운 요리",
+    "price": 17000,
+    "minutes": 60,
+    "spicy": 0,
+    "meat": true,
+    "situations": [
+      "가족 식사",
+      "친구와 함께"
+    ],
+    "hasRecipe": true,
+    "visual": "pasta",
+    "image": "/images/food/illustrations/moussaka.webp"
+  },
+  {
+    "id": "greek-salad",
+    "name": "그릭 샐러드",
+    "category": "유럽·지중해",
+    "description": "토마토와 오이, 올리브에 짭짤한 치즈를 더했어요",
+    "price": 12000,
+    "minutes": 15,
+    "spicy": 0,
+    "meat": false,
+    "situations": [
+      "혼밥",
+      "간단한 간식"
+    ],
+    "hasRecipe": true,
+    "visual": "greens",
+    "image": "/images/food/illustrations/greek-salad.webp"
+  },
+  {
+    "id": "salt-bread",
+    "name": "소금빵",
+    "category": "베이커리·빵",
+    "description": "겉은 바삭하고 안쪽은 버터 향이 진한 작은 빵",
+    "price": 3500,
+    "minutes": 150,
+    "spicy": 0,
+    "meat": false,
+    "situations": [
+      "간단한 간식"
+    ],
+    "hasRecipe": true,
+    "visual": "dessert",
+    "image": "/images/food/illustrations/salt-bread.webp"
+  },
+  {
+    "id": "cinnamon-roll",
+    "name": "시나몬 롤",
+    "category": "베이커리·빵",
+    "description": "시나몬 설탕을 말아 구운 향긋한 빵",
+    "price": 5000,
+    "minutes": 150,
+    "spicy": 0,
+    "meat": false,
+    "situations": [
+      "간단한 간식",
+      "친구와 함께"
+    ],
+    "hasRecipe": true,
+    "visual": "dessert",
+    "image": "/images/food/illustrations/cinnamon-roll.webp"
+  },
+  {
+    "id": "bagel-sandwich",
+    "name": "연어 베이글 샌드위치",
+    "category": "베이커리·빵",
+    "description": "크림치즈와 훈제 연어, 채소를 베이글에 채워요",
+    "price": 9500,
+    "minutes": 12,
+    "spicy": 0,
+    "meat": false,
+    "situations": [
+      "혼밥",
+      "간단한 간식"
+    ],
+    "hasRecipe": true,
+    "visual": "sandwich",
+    "image": "/images/food/illustrations/bagel-sandwich.webp"
+  },
+  {
+    "id": "red-bean-bread",
+    "name": "단팥빵",
+    "category": "베이커리·빵",
+    "description": "달콤한 팥소를 폭신한 빵 속에 넣어 구웠어요",
+    "price": 2500,
+    "minutes": 120,
+    "spicy": 0,
+    "meat": false,
+    "situations": [
+      "간단한 간식"
+    ],
+    "hasRecipe": true,
+    "visual": "dessert",
+    "image": "/images/food/illustrations/red-bean-bread.webp"
+  },
+  {
+    "id": "cream-bun",
+    "name": "크림빵",
+    "category": "베이커리·빵",
+    "description": "부드러운 빵 안에 달콤한 크림을 채웠어요",
+    "price": 3000,
+    "minutes": 100,
+    "spicy": 0,
+    "meat": false,
+    "situations": [
+      "간단한 간식"
+    ],
+    "hasRecipe": true,
+    "visual": "dessert",
+    "image": "/images/food/illustrations/cream-bun.webp"
+  }
+]

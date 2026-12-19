@@ -1,0 +1,2361 @@
+/* Shared controls for the pick screen and its two meal tools. */
+:root {
+  --meal-ease: cubic-bezier(0.24, 0.76, 0.24, 1);
+  --meal-control: rgba(255, 253, 249, 0.72);
+  --meal-line: rgba(85, 62, 45, 0.17);
+}
+:root[data-theme="dark"] {
+  --meal-control: rgba(50, 48, 46, 0.86);
+  --meal-line: rgba(255, 255, 255, 0.2);
+}
+
+.meal-shortcuts {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 0 10px;
+}
+.meal-shortcuts button,
+.condition-presets button,
+.condition-reset,
+.meal-tool button,
+.meal-tool input,
+.meal-tool select,
+.condition-fields select {
+  border: 1px solid var(--meal-line);
+  border-radius: 13px;
+  background: var(--meal-control);
+  color: var(--ink);
+  font: inherit;
+}
+.meal-shortcuts button,
+.condition-presets button,
+.condition-reset,
+.meal-tool button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  gap: 7px;
+  padding: 7px 14px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 650;
+  transition:
+    transform 240ms var(--meal-ease),
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+.meal-shortcuts button {
+  backdrop-filter: blur(12px) saturate(1.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 7px rgba(49, 36, 20, 0.06);
+}
+.meal-shortcuts button:hover,
+.condition-presets button:hover,
+.condition-reset:hover,
+.meal-tool button:not(:disabled):hover {
+  border-color: var(--accent);
+}
+.meal-shortcuts button:active,
+.condition-presets button:active,
+.condition-reset:active,
+.meal-tool button:not(:disabled):active {
+  transform: scale(0.97);
+}
+.meal-shortcuts svg,
+.condition-presets > span svg {
+  color: var(--accent);
+}
+
+.condition-editor {
+  display: grid;
+  gap: clamp(14px, 2.2vh, 28px);
+  width: min(100%, 1080px);
+  margin-inline: auto;
+  padding-block: clamp(3px, 1vh, 14px);
+}
+.condition-presets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.condition-presets > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 5px;
+  font-size: 0.875rem;
+  font-weight: 750;
+}
+.condition-presets button {
+  min-height: 36px;
+  border-radius: 999px;
+}
+.condition-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.5vw, 22px);
+}
+.condition-fields label,
+.meal-tool-select {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.condition-select,
+.meal-tool-select > span {
+  position: relative;
+  display: block;
+}
+.condition-fields select,
+.meal-tool select {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 31px 0 12px;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.condition-select svg,
+.meal-tool-select svg {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 11px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0.72;
+}
+.condition-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  align-items: center;
+}
+.condition-toggles label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+.condition-toggles input {
+  position: absolute;
+  inset-inline-start: 0;
+  width: 42px;
+  height: 25px;
+  margin: 0;
+  opacity: 0;
+}
+.condition-switch {
+  position: relative;
+  width: 42px;
+  height: 25px;
+  border-radius: 999px;
+  background: #8a8986;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.19);
+  transition: background-color 240ms ease;
+}
+.condition-switch::after {
+  position: absolute;
+  inset: 3px auto auto 3px;
+  width: 19px;
+  height: 19px;
+  content: "";
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  transition: transform 310ms var(--meal-ease);
+}
+.condition-toggles input:checked + .condition-switch {
+  background: #287553;
+}
+.condition-toggles input:checked + .condition-switch::after {
+  transform: translateX(17px);
+}
+.condition-toggles input:focus-visible + .condition-switch {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.condition-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(200px, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding-top: 13px;
+  border-top: 1px solid var(--meal-line);
+}
+.condition-count {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.condition-count strong {
+  color: var(--ink);
+}
+.condition-footer .condition-spin {
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  border-radius: 15px;
+}
+
+.menu-actions.icon-menu-actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 8px;
+}
+.menu-actions.icon-menu-actions > button {
+  display: inline-grid;
+  place-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  max-width: 122px;
+  padding: 0 !important;
+  border-radius: 13px;
+  transition:
+    transform 240ms var(--meal-ease),
+    background-color 200ms ease,
+    box-shadow 200ms ease !important;
+}
+.menu-actions.icon-menu-actions > button:active {
+  transform: scale(0.95) !important;
+}
+.in-panel-result .icon-menu-actions {
+  width: min(100%, 380px);
+}
+
+.browse-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 249, 240, 0.66),
+    rgba(227, 208, 185, 0.52)
+  ) !important;
+  content-visibility: auto;
+}
+.browse-card .browse-card-art {
+  overflow: hidden;
+  background: rgba(230, 209, 184, 0.38);
+}
+.browse-card .food-photo {
+  padding: 0 !important;
+}
+.browse-card .browse-card-copy {
+  background: linear-gradient(
+    137deg,
+    rgba(255, 253, 250, 0.7),
+    rgba(251, 239, 226, 0.56)
+  );
+  backdrop-filter: blur(18px) saturate(1.14);
+}
+.photo-reveal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  border: 0;
+  border-radius: inherit;
+  padding: 0;
+  background: none;
+  color: #392b22;
+  cursor: pointer;
+}
+.photo-frost {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.74);
+  border-radius: inherit;
+  background: linear-gradient(
+    137deg,
+    rgba(255, 251, 241, 0.64),
+    rgba(244, 226, 211, 0.46)
+  );
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.85),
+    inset -2px 0 0 rgba(255, 255, 255, 0.54),
+    5px 0 16px rgba(60, 43, 28, 0.17);
+  -webkit-backdrop-filter: blur(34px) saturate(0.85);
+  backdrop-filter: blur(34px) saturate(0.85);
+  transform: translateX(0);
+  transition:
+    transform 510ms var(--meal-ease),
+    opacity 410ms var(--meal-ease);
+  pointer-events: none;
+}
+.photo-reveal-indicator {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255, 251, 245, 0.67);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 8px rgba(63, 40, 24, 0.1);
+  transition:
+    transform 440ms var(--meal-ease),
+    opacity 240ms ease;
+  pointer-events: none;
+}
+.photo-reveal:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -5px;
+}
+.browse-card.is-photo-revealed .photo-frost {
+  transform: translateX(103%);
+  opacity: 0.58;
+}
+.browse-card.is-photo-revealed .photo-reveal-indicator {
+  transform: scale(0.84);
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .browse-card-art:hover .photo-frost {
+    transform: translateX(103%);
+    opacity: 0.58;
+  }
+  .browse-card-art:hover .photo-reveal-indicator {
+    transform: scale(0.84);
+    opacity: 0;
+  }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .photo-frost {
+    background: #f3e2d3;
+  }
+  :root[data-theme="dark"] .photo-frost {
+    background: #3b3632;
+  }
+}
+.in-panel-result .result-copy::before,
+.in-panel-result:hover .result-copy::before {
+  transform: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.68),
+    -7px 4px 24px rgba(64, 45, 31, 0.1);
+}
+:root[data-theme="dark"] .browse-card {
+  background: rgba(33, 30, 28, 0.76) !important;
+}
+:root[data-theme="dark"] .browse-card .browse-card-copy {
+  background: rgba(34, 30, 27, 0.78);
+}
+:root[data-theme="dark"] .photo-frost {
+  border-color: rgba(255, 255, 255, 0.25);
+  background-color: rgba(36, 30, 27, 0.6);
+  background-image: linear-gradient(
+    135deg,
+    rgba(53, 46, 42, 0.42),
+    rgba(19, 17, 16, 0.5)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    4px 0 15px rgba(0, 0, 0, 0.25);
+}
+
+.meal-tool {
+  display: grid;
+  gap: 16px;
+  padding: clamp(16px, 3.4vw, 28px);
+}
+.meal-tool p {
+  margin: 0;
+  line-height: 1.5;
+}
+.meal-tool-form,
+.meal-tool-select {
+  display: grid;
+  gap: 8px;
+}
+.meal-tool-form > label,
+.meal-tool-inputs label,
+.school-selected label {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.meal-tool-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+}
+.meal-tool input {
+  min-height: 44px;
+  padding: 8px 10px;
+  min-width: 0;
+}
+.meal-tool-form input {
+  flex: 1 1 130px;
+}
+.meal-tool button.meal-tool-primary {
+  border-color: transparent;
+  color: #fff;
+  background-color: #9d3828;
+}
+.meal-tool button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.meal-tool-status {
+  padding: 12px;
+  border: 1px solid var(--meal-line);
+  border-radius: 12px;
+}
+.school-results,
+.school-meal ul,
+.training-meals {
+  display: grid;
+  gap: 7px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.school-results button {
+  width: 100%;
+  min-height: 46px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+}
+.school-results small,
+.school-meal small,
+.training-meals small {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.school-selected {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.school-selected > strong {
+  margin-right: auto;
+  align-self: center;
+}
+.school-selected label,
+.training-toolbar label {
+  display: grid;
+  gap: 4px;
+}
+.school-meal {
+  padding: 12px 14px;
+  border: 1px solid var(--meal-line);
+  border-radius: 14px;
+}
+.school-meal h3 {
+  margin: 0 0 8px;
+}
+.school-meal li {
+  display: grid;
+  gap: 3px;
+}
+.school-meal p {
+  margin-top: 12px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.meal-tool-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.meal-tool-links a {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding-block: 4px;
+  color: var(--ink);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.training-meals li {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr);
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--meal-line);
+  border-radius: 11px;
+  background: var(--meal-control);
+}
+.training-meals li > span {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.training-meals li > div {
+  display: grid;
+  gap: 3px;
+}
+.meal-tool-footnote {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.training-saved {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  .site-header .header-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    row-gap: 5px !important;
+    height: auto !important;
+    padding-bottom: 6px;
+  }
+  .site-header .header-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .site-header nav {
+    position: relative !important;
+    inset: auto !important;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: stretch;
+    width: 100%;
+    height: auto;
+    min-height: 41px;
+    margin: 0;
+    padding: 2px;
+    border-radius: 14px;
+    justify-content: space-between;
+  }
+  .site-header nav button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 36px;
+    padding-inline: 3px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+  .site-header nav button svg,
+  .site-header nav .nav-count {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .meal-shortcuts {
+    justify-content: center;
+  }
+  .condition-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .condition-presets > span {
+    flex: 1 0 100%;
+  }
+  .condition-presets button {
+    padding-inline: 10px;
+  }
+  .condition-footer {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .condition-footer .condition-spin {
+    grid-column: 1 / -1;
+  }
+  .browse-card {
+    min-height: 172px !important;
+  }
+  .browse-card .icon-menu-actions {
+    gap: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-frost,
+  .photo-reveal-indicator,
+  .condition-switch,
+  .condition-switch::after,
+  .meal-shortcuts button,
+  .condition-presets button,
+  .condition-reset,
+  .meal-tool button {
+    transition: none !important;
+  }
+}
+
+/* Personal meal planner: centered glass workspace with compact weekly rows. */
+.modal-backdrop:has(.ai-meal-tool) {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: clamp(10px, 2vw, 28px);
+  background: rgba(21, 24, 26, 0.2);
+  backdrop-filter: blur(20px) saturate(138%);
+  -webkit-backdrop-filter: blur(20px) saturate(138%);
+}
+
+.modal-training-meals {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(1240px, calc(100vw - 40px));
+  height: min(920px, calc(100dvh - 40px));
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: clamp(22px, 2vw, 32px);
+  background:
+    radial-gradient(110% 90% at 0% 0%, rgba(255, 255, 255, 0.58), transparent 62%),
+    radial-gradient(80% 95% at 100% 100%, rgba(255, 231, 211, 0.23), transparent 58%),
+    rgba(255, 252, 247, 0.56);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+    0 38px 110px rgba(30, 24, 19, 0.25),
+    0 8px 24px rgba(30, 24, 19, 0.1);
+  backdrop-filter: blur(34px) saturate(158%);
+  -webkit-backdrop-filter: blur(34px) saturate(158%);
+  animation: school-glass-appear 420ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  transform-origin: center;
+}
+
+.modal-training-meals > .modal-header {
+  position: relative;
+  z-index: 1;
+  min-height: 76px;
+  padding: 15px clamp(20px, 3vw, 36px);
+  border-bottom: 1px solid rgba(112, 87, 68, 0.1);
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0.46), rgba(255, 249, 243, 0.18));
+  backdrop-filter: blur(26px) saturate(155%);
+  -webkit-backdrop-filter: blur(26px) saturate(155%);
+}
+
+.modal-training-meals .ai-meal-tool {
+  min-height: 0;
+  overflow: auto;
+  align-content: start;
+  gap: 15px;
+  padding: clamp(16px, 2.4vw, 30px);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(112, 87, 68, 0.24) transparent;
+}
+
+.ai-meal-intro {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 78px;
+  padding: 16px 19px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 20px;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.5), rgba(255, 244, 233, 0.24));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 12px 28px rgba(76, 58, 42, 0.045);
+}
+
+.ai-meal-icon {
+  display: grid;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid rgba(229, 92, 53, 0.2);
+  border-radius: 15px;
+  color: var(--accent);
+  background: linear-gradient(145deg, #fffaf5, #ffe4d8);
+  box-shadow: inset 0 1px 0 #fff, 0 6px 15px rgba(179, 88, 54, 0.12);
+}
+
+.ai-meal-intro h3 { margin: 4px 0 3px; font-size: clamp(17px, 2vw, 22px); letter-spacing: -0.035em; }
+.ai-meal-intro p { color: var(--muted); font-size: 13px; }
+
+.ai-meal-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ai-meal-controls label { display: grid; min-width: 0; gap: 6px; font-size: 12px; font-weight: 720; }
+.ai-meal-select { position: relative; display: block; }
+.ai-meal-select select,
+.ai-meal-controls input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 34px 0 12px;
+  border: 1px solid var(--meal-line);
+  border-radius: 13px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.54);
+  font: inherit;
+  font-size: 13px;
+}
+.ai-meal-select select { appearance: none; cursor: pointer; }
+.ai-meal-controls input { padding-inline: 11px; }
+.ai-meal-select svg { position: absolute; right: 11px; top: 50%; color: var(--muted); pointer-events: none; transform: translateY(-50%); }
+
+.ai-meal-toggles { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.ai-meal-toggles label { position: relative; display: inline-flex; align-items: center; gap: 9px; min-height: 34px; cursor: pointer; font-size: 13px; font-weight: 650; }
+.ai-meal-toggles input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.ai-toggle-track { position: relative; width: 38px; height: 23px; border: 1px solid rgba(93, 84, 75, 0.2); border-radius: 999px; background: rgba(115, 112, 107, 0.22); transition: background 200ms ease, border-color 200ms ease; }
+.ai-toggle-track::after { position: absolute; top: 2px; left: 2px; width: 17px; height: 17px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); content: ""; transition: transform 220ms cubic-bezier(0.2, 0.9, 0.25, 1); }
+.ai-meal-toggles input:checked + .ai-toggle-track { border-color: var(--accent); background: var(--accent); }
+.ai-meal-toggles input:checked + .ai-toggle-track::after { transform: translateX(15px); }
+.ai-meal-toggles input:focus-visible + .ai-toggle-track { outline: 3px solid rgba(227, 92, 53, 0.3); outline-offset: 2px; }
+
+.ai-meal-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 3px; border-bottom: 1px solid rgba(112, 87, 68, 0.11); }
+.ai-meal-actions p { color: var(--muted); font-size: 11px; }
+.ai-meal-actions .meal-tool-primary { min-height: 44px; padding-inline: 20px; border-radius: 14px; color: white; background: linear-gradient(110deg, #ed7453, #cf4a33); box-shadow: 0 8px 17px rgba(193, 72, 45, 0.2); }
+.ai-meal-actions .meal-tool-primary:hover { transform: translateY(-1px); box-shadow: 0 11px 22px rgba(193, 72, 45, 0.24); }
+.ai-meal-message { padding: 10px 12px; border: 1px solid var(--meal-line); border-radius: 13px; font-size: 12px; }
+.ai-meal-message.is-ready { color: #385849; background: rgba(220, 240, 229, 0.62); }
+.ai-meal-message.is-empty { color: #91452e; background: rgba(255, 231, 219, 0.68); }
+
+.ai-plan-results { display: grid; gap: 10px; }
+.ai-plan-results > header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ai-plan-results > header > div { display: grid; gap: 3px; }
+.ai-plan-results > header strong { font-size: 14px; }
+.ai-plan-results > header button,
+.ai-plan-day-heading button,
+.ai-plan-open { min-height: 34px; padding: 5px 10px; font-size: 11px; }
+.ai-plan-days { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.ai-plan-days > li { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: stretch; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.78); border-radius: 15px; background: rgba(255, 255, 255, 0.38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+.ai-plan-day-heading { display: grid; align-content: center; justify-items: start; gap: 7px; padding: 9px 11px; border-right: 1px solid rgba(112, 87, 68, 0.11); }
+.ai-plan-day-heading > strong { font-size: 12px; }
+.ai-plan-day-heading button { min-height: 29px; padding: 4px 8px; font-size: 10px; }
+.ai-plan-meals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; padding: 7px; }
+.ai-plan-meals article { display: grid; align-content: center; gap: 3px; min-width: 0; padding: 8px 10px; border: 1px solid rgba(112, 87, 68, 0.1); border-radius: 11px; background: rgba(255, 253, 249, 0.58); }
+.ai-plan-meals article > span { overflow: hidden; color: var(--accent); font-size: 9px; font-weight: 720; text-overflow: ellipsis; white-space: nowrap; }
+.ai-plan-meals article > strong { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.ai-plan-meals article > small { overflow: hidden; color: var(--muted); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.ai-plan-meals article > div { display: flex; gap: 8px; color: var(--muted); font-size: 9px; }
+.ai-plan-open { justify-self: end; }
+
+:root[data-theme="dark"] .modal-training-meals { border-color: rgba(255, 255, 255, 0.16); background: rgba(31, 30, 29, 0.86); }
+:root[data-theme="dark"] .modal-training-meals > .modal-header,
+:root[data-theme="dark"] .ai-meal-intro,
+:root[data-theme="dark"] .ai-plan-days > li,
+:root[data-theme="dark"] .ai-plan-meals article { background: rgba(255, 255, 255, 0.06); }
+:root[data-theme="dark"] .ai-meal-select select,
+:root[data-theme="dark"] .ai-meal-controls input { background: rgba(255, 255, 255, 0.07); }
+:root[data-theme="dark"] .ai-meal-message.is-ready { color: #b8ddc7; background: rgba(51, 91, 69, 0.46); }
+:root[data-theme="dark"] .ai-meal-message.is-empty { color: #ffd1bf; background: rgba(113, 56, 39, 0.42); }
+
+@media (max-width: 760px) {
+  .modal-backdrop:has(.ai-meal-tool) { padding: 8px; }
+  .modal-training-meals { width: calc(100vw - 16px); height: calc(100dvh - 16px); border-radius: 22px; }
+  .modal-training-meals .ai-meal-tool { padding: 13px; gap: 11px; }
+  .ai-meal-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ai-plan-days > li { grid-template-columns: 66px minmax(0, 1fr); }
+  .ai-plan-day-heading { padding-inline: 7px; }
+  .ai-plan-meals { gap: 4px; padding: 5px; }
+  .ai-plan-meals article { padding: 7px 6px; }
+  .ai-plan-meals article > strong { font-size: 10px; }
+  .ai-plan-meals article > div { gap: 4px; flex-wrap: wrap; }
+}
+
+@media (max-width: 460px) {
+  .ai-meal-actions { align-items: stretch; flex-direction: column; }
+  .ai-meal-actions .meal-tool-primary { width: 100%; }
+  .ai-plan-days > li { grid-template-columns: 1fr; }
+  .ai-plan-day-heading { display: flex; justify-content: space-between; align-items: center; border-right: 0; border-bottom: 1px solid rgba(112, 87, 68, 0.11); }
+  .ai-plan-meals article > span { font-size: 8px; }
+  .ai-plan-meals article > strong { font-size: 9px; }
+  .ai-plan-meals article > small { display: none; }
+}
+
+/* Calm, full-viewport app workspace. The picker never gets its own scrollbar. */
+:root {
+  --meal-spring: cubic-bezier(0.2, 0.86, 0.24, 1);
+}
+
+.app-view-transition:has(.pick-section) {
+  scrollbar-gutter: auto !important;
+}
+
+.app-view-transition[data-motion="forward"] {
+  animation: hanipick-tab-forward 480ms var(--meal-spring) both !important;
+}
+
+.app-view-transition[data-motion="backward"] {
+  animation: hanipick-tab-backward 480ms var(--meal-spring) both !important;
+}
+
+@keyframes hanipick-tab-forward {
+  from {
+    opacity: 0.45;
+    transform: translate3d(24px, 8px, 0) scale(0.992);
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(-2px, 0, 0) scale(1.001);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hanipick-tab-backward {
+  from {
+    opacity: 0.45;
+    transform: translate3d(-24px, 8px, 0) scale(0.992);
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(2px, 0, 0) scale(1.001);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (min-width: 901px) {
+  .app-shell {
+    height: 100svh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .app-shell > main:has(.pick-section) {
+    min-height: 0 !important;
+    flex: 1 1 0 !important;
+    overflow: hidden !important;
+    padding: 8px clamp(20px, 4vw, 64px) 10px !important;
+  }
+
+  .app-shell > main:has(.pick-section) .app-view-transition {
+    display: flex !important;
+    min-height: 0 !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    justify-content: stretch !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    scrollbar-width: none;
+  }
+
+  .app-shell > main:has(.pick-section) .app-view-transition::-webkit-scrollbar {
+    display: none;
+  }
+
+  .app-shell > main:has(.pick-section) .app-titlebar {
+    min-height: 42px !important;
+    flex: 0 0 42px !important;
+    margin: 0 0 6px !important;
+    padding: 0 4px !important;
+  }
+
+  .app-shell > main:has(.pick-section) .app-breadcrumb,
+  .app-shell > main:has(.pick-section) .app-titlebar p {
+    display: none !important;
+  }
+
+  .app-shell > main:has(.pick-section) .app-titlebar h1 {
+    margin: 0 !important;
+    font-size: clamp(22px, 2.3vh, 28px) !important;
+    line-height: 1.2 !important;
+  }
+
+  .app-shell > main:has(.pick-section) .pick-result-workspace,
+  .app-shell > main:has(.pick-section) .pick-section {
+    width: 100% !important;
+    min-height: 0 !important;
+    flex: 1 1 0 !important;
+  }
+
+  .app-shell > main:has(.pick-section) .pick-result-workspace {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .app-shell > main:has(.pick-section) .pick-section {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .app-shell > main:has(.pick-section) .pick-section > .section-intro {
+    display: none !important;
+  }
+
+  .app-shell > main:has(.pick-section) .meal-shortcuts {
+    flex: 0 0 36px !important;
+    min-height: 36px !important;
+    justify-content: flex-end !important;
+    gap: 7px !important;
+    margin: 0 !important;
+  }
+
+  .app-shell > main:has(.pick-section) .meal-shortcuts button {
+    min-height: 34px !important;
+    padding: 5px 12px !important;
+    border-radius: 12px !important;
+    background: color-mix(in srgb, var(--surface) 82%, transparent) !important;
+    box-shadow:
+      0 3px 12px rgba(56, 42, 31, 0.07),
+      inset 0 1px 0 rgba(255, 255, 255, 0.84) !important;
+    backdrop-filter: blur(14px) saturate(1.18) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(1.18) !important;
+  }
+
+  .app-shell > main:has(.pick-section) .filter-panel {
+    width: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: 1 1 0 !important;
+    overflow: visible !important;
+    border-radius: 24px !important;
+    background: color-mix(in srgb, var(--surface) 75%, transparent) !important;
+    box-shadow:
+      0 14px 42px rgba(65, 46, 30, 0.13),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(18px) saturate(1.14) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(1.14) !important;
+  }
+
+  .app-shell > main:has(.pick-section) .filter-panel:not(.has-recommendation) {
+    display: flex !important;
+    align-items: stretch !important;
+    padding: clamp(12px, 1.8vh, 20px) clamp(16px, 2.5vw, 34px) !important;
+  }
+
+  .app-shell > main:has(.pick-section) .condition-editor {
+    width: 100% !important;
+    min-height: 0 !important;
+    gap: clamp(9px, 1.1vh, 14px) !important;
+    padding: 0 !important;
+    align-content: center !important;
+  }
+
+  .app-shell > main:has(.pick-section) .filter-panel.has-recommendation {
+    display: block !important;
+    height: auto !important;
+    padding: clamp(11px, 1.4vh, 16px) !important;
+  }
+
+  .app-shell > main:has(.pick-section) .recommendation-panel {
+    display: grid !important;
+    grid-template-rows: auto minmax(0, 1fr) auto auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    gap: clamp(7px, 1vh, 12px) !important;
+  }
+
+  .app-shell > main:has(.pick-section) .recommendation-panel-heading {
+    min-height: 30px !important;
+    padding: 0 5px !important;
+  }
+
+  .app-shell > main:has(.pick-section) .recommendation-panel-heading h3 {
+    margin: 1px 0 0 !important;
+    font-size: clamp(17px, 1.8vh, 21px) !important;
+  }
+
+  .app-shell > main:has(.pick-section) .in-panel-result {
+    grid-row: 2 !important;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr) !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    border-radius: 22px !important;
+    animation: recommendation-card-arrive 680ms var(--meal-spring) both !important;
+  }
+
+  .app-shell > main:has(.pick-section) .in-panel-result .result-art,
+  .app-shell > main:has(.pick-section) .in-panel-result .result-art .food-art {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  .app-shell > main:has(.pick-section) .in-panel-result .result-copy {
+    align-self: stretch !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+    justify-content: center !important;
+    gap: clamp(5px, 0.85vh, 10px) !important;
+    overflow: hidden !important;
+    margin-left: clamp(-34px, -2.3vw, -18px) !important;
+    padding: clamp(18px, 2.4vh, 28px) clamp(16px, 2vw, 28px)
+      clamp(16px, 2vh, 24px) clamp(40px, 4.8vw, 68px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.68) !important;
+    border-left-color: rgba(255, 255, 255, 0.24) !important;
+    border-radius: 30px 21px 21px 30px !important;
+    background: linear-gradient(
+      118deg,
+      rgba(255, 252, 247, 0.57),
+      rgba(255, 249, 240, 0.74) 54%,
+      rgba(255, 253, 249, 0.83)
+    ) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      -12px 0 28px rgba(255, 250, 242, 0.13) !important;
+    backdrop-filter: blur(18px) saturate(1.2) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(1.2) !important;
+  }
+
+  .app-shell > main:has(.pick-section) .in-panel-result .result-copy::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  .app-shell > main:has(.pick-section) .in-panel-result .result-copy > * {
+    animation: recommendation-detail-arrive 420ms var(--meal-spring) both !important;
+    filter: none !important;
+  }
+
+  .app-shell > main:has(.pick-section) .in-panel-result .result-copy > h3 {
+    margin: 0 !important;
+    font-size: clamp(28px, 4.1vh, 48px) !important;
+    line-height: 1.13 !important;
+  }
+
+  .app-shell
+    > main:has(.pick-section)
+    .in-panel-result
+    .recommendation-description {
+    margin: 0 !important;
+    font-size: clamp(14px, 1.65vh, 17px) !important;
+    line-height: 1.55 !important;
+  }
+
+  .app-shell > main:has(.pick-section) .in-panel-result .recommendation-note {
+    margin: 0 !important;
+    font-size: clamp(11px, 1.25vh, 13px) !important;
+  }
+
+  .app-shell > main:has(.pick-section) .in-panel-result .result-facts {
+    gap: 6px !important;
+  }
+
+  .app-shell > main:has(.pick-section) .in-panel-result .result-footer {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 7px !important;
+    margin: 3px 0 0 !important;
+  }
+
+  .app-shell > main:has(.pick-section) .in-panel-result .result-footer .reroll {
+    min-height: 42px !important;
+    font-size: 14px !important;
+    box-shadow: 0 5px 14px rgba(152, 59, 37, 0.2) !important;
+  }
+
+  .app-shell
+    > main:has(.pick-section)
+    .in-panel-result
+    .result-footer
+    .dislike {
+    min-height: 42px !important;
+    padding-inline: 12px !important;
+  }
+
+  .app-shell > main:has(.pick-section) .in-panel-result .icon-menu-actions {
+    width: min(100%, 330px) !important;
+    gap: 7px !important;
+  }
+
+  .app-shell
+    > main:has(.pick-section)
+    .in-panel-result
+    .icon-menu-actions
+    > button {
+    min-height: 42px !important;
+    border-radius: 12px !important;
+  }
+
+  .app-shell > main:has(.pick-section) .edit-conditions-button {
+    grid-row: 4 !important;
+    min-height: 36px !important;
+    margin: 0 !important;
+    background: color-mix(in srgb, var(--surface) 66%, transparent) !important;
+    backdrop-filter: blur(10px) !important;
+  }
+}
+
+/* Browse results use a landscape photo card; the image itself stays uncovered. */
+.browse-grid {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 510px), 1fr)
+  ) !important;
+  align-items: stretch !important;
+  gap: clamp(12px, 1.4vw, 20px) !important;
+}
+
+.browse-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr) !important;
+  grid-template-rows: 1fr !important;
+  min-height: 250px !important;
+  aspect-ratio: 2.2 / 1;
+  overflow: hidden !important;
+  border: 1px solid color-mix(in srgb, var(--line) 55%, white) !important;
+  border-radius: 23px !important;
+  background: color-mix(in srgb, var(--surface) 76%, transparent) !important;
+  box-shadow:
+    0 10px 28px rgba(56, 42, 31, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.86) !important;
+  transition:
+    transform 420ms var(--meal-spring),
+    box-shadow 420ms var(--meal-spring) !important;
+}
+
+.browse-card:hover {
+  transform: translateY(-3px) !important;
+  box-shadow:
+    0 16px 36px rgba(56, 42, 31, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+.browse-card-art {
+  display: grid !important;
+  min-width: 0;
+  min-height: 0;
+  height: 100% !important;
+  aspect-ratio: auto !important;
+  place-items: center;
+  overflow: hidden !important;
+  background: linear-gradient(145deg, #f3e5d5, #dfc5a6) !important;
+}
+
+.browse-card .food-photo {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 10px !important;
+  object-fit: contain !important;
+  background: transparent !important;
+}
+
+.browse-card-copy {
+  display: flex !important;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  padding: clamp(13px, 2vw, 22px) !important;
+  background: color-mix(in srgb, var(--surface) 84%, transparent) !important;
+  backdrop-filter: blur(12px) saturate(1.08);
+  -webkit-backdrop-filter: blur(12px) saturate(1.08);
+}
+
+.browse-card-copy h2 {
+  margin: 0 !important;
+  font-size: clamp(18px, 1.7vw, 25px) !important;
+}
+
+.browse-card-copy p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin: 0 !important;
+}
+
+.photo-reveal,
+.photo-frost,
+.photo-reveal-indicator {
+  display: none !important;
+}
+
+:root[data-theme="dark"] .browse-card-copy {
+  background: rgba(29, 29, 31, 0.84) !important;
+}
+
+:root[data-theme="dark"] .browse-card-art {
+  background: linear-gradient(145deg, #332f2b, #201f1e) !important;
+}
+
+:root[data-theme="dark"]
+  .app-shell
+  > main:has(.pick-section)
+  .in-panel-result
+  .result-copy {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  border-left-color: rgba(255, 255, 255, 0.1) !important;
+  background: linear-gradient(
+    118deg,
+    rgba(29, 29, 31, 0.65),
+    rgba(24, 25, 27, 0.86) 62%,
+    rgba(19, 20, 21, 0.91)
+  ) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    -12px 0 28px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Make school search feel like a focused native tool, not an API settings page. */
+.school-tool-intro {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 15px;
+  border: 1px solid var(--meal-line);
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--meal-control) 78%, transparent);
+}
+
+.school-tool-intro > div {
+  display: grid;
+  gap: 3px;
+}
+.school-tool-intro p {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.school-tool-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 11px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.school-selected {
+  align-items: center;
+}
+.school-selected-name {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.school-selected-name small {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.school-change {
+  min-height: 36px !important;
+  padding-inline: 11px !important;
+}
+.school-date-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.school-date-tools button {
+  min-height: 38px !important;
+  min-width: 38px;
+  padding-inline: 10px !important;
+}
+.school-date-tools input {
+  width: 148px;
+  min-height: 38px !important;
+  padding-inline: 8px !important;
+}
+.school-results button {
+  min-height: 55px !important;
+  padding: 9px 13px !important;
+  border: 1px solid var(--meal-line) !important;
+  border-radius: 13px !important;
+  background: var(--meal-control) !important;
+  transition:
+    transform 220ms var(--meal-spring),
+    border-color 180ms ease !important;
+}
+.school-results button:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent) !important;
+}
+.school-meal {
+  padding: 15px;
+  border-color: var(--meal-line);
+  background: color-mix(in srgb, var(--meal-control) 76%, transparent);
+}
+.school-meal h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.school-meal h3 small {
+  text-align: right;
+}
+.school-meal ul {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.school-meal li {
+  padding: 8px 9px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface-2) 68%, transparent);
+}
+.school-loading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+}
+.school-loading > span {
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--meal-line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: school-spinner 700ms linear infinite;
+}
+@keyframes school-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.school-sources {
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid var(--meal-line);
+}
+.school-sources > span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-right: auto;
+}
+.school-sources a {
+  font-size: 0.8rem;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    height: 100dvh !important;
+  }
+  .app-shell > main:has(.pick-section) .app-view-transition {
+    overflow-y: auto !important;
+    scrollbar-gutter: auto !important;
+  }
+  .app-shell > main:has(.pick-section) .pick-section > .section-intro {
+    display: none !important;
+  }
+  .browse-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .browse-card {
+    min-height: 220px !important;
+    aspect-ratio: 2 / 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .browse-card {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) !important;
+    min-height: 190px !important;
+    aspect-ratio: auto;
+  }
+  .browse-card-copy {
+    gap: 5px;
+    padding: 10px !important;
+  }
+  .browse-card-copy h2 {
+    font-size: 17px !important;
+  }
+  .browse-card-copy p {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .browse-card .food-photo {
+    padding: 5px !important;
+  }
+  .school-date-tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .school-date-tools input {
+    flex: 1 1 auto;
+    width: 0;
+  }
+  .school-sources {
+    align-items: flex-start;
+  }
+  .school-sources > span {
+    flex: 1 0 100%;
+  }
+}
+
+@media (max-height: 720px) and (min-width: 901px) {
+  .app-shell > main:has(.pick-section) .app-titlebar {
+    display: none !important;
+  }
+  .app-shell > main:has(.pick-section) {
+    padding-block: 5px !important;
+  }
+  .app-shell > main:has(.pick-section) .meal-shortcuts {
+    flex-basis: 31px !important;
+    min-height: 31px !important;
+  }
+  .app-shell > main:has(.pick-section) .meal-shortcuts button {
+    min-height: 30px !important;
+  }
+  .app-shell > main:has(.pick-section) .in-panel-result .result-copy {
+    gap: 4px !important;
+    padding-block: 12px !important;
+  }
+  .app-shell > main:has(.pick-section) .in-panel-result .result-copy > h3 {
+    font-size: clamp(25px, 4.4vh, 34px) !important;
+  }
+  .app-shell > main:has(.pick-section) .in-panel-result .result-footer .reroll,
+  .app-shell > main:has(.pick-section) .in-panel-result .result-footer .dislike,
+  .app-shell
+    > main:has(.pick-section)
+    .in-panel-result
+    .icon-menu-actions
+    > button {
+    min-height: 36px !important;
+  }
+  .site-footer {
+    display: none !important;
+  }
+  .bottom-ad-reservation {
+    min-height: 42px !important;
+    height: 42px !important;
+    flex-basis: 42px !important;
+    margin-bottom: 3px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-view-transition[data-motion="forward"],
+  .app-view-transition[data-motion="backward"],
+  .in-panel-result,
+  .school-loading > span {
+    animation: none !important;
+  }
+}
+
+/* Centered school-meal workspace: a single, spacious glass surface. */
+.modal-backdrop:has(.school-meal-tool) {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: clamp(12px, 2.5vw, 34px);
+  background: rgba(21, 24, 26, 0.18);
+  backdrop-filter: blur(20px) saturate(138%);
+  -webkit-backdrop-filter: blur(20px) saturate(138%);
+}
+
+.modal-school-meals {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(1440px, calc(100vw - 56px));
+  height: min(900px, calc(100dvh - 56px));
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: clamp(22px, 2vw, 32px);
+  background:
+    radial-gradient(110% 95% at 0% 0%, rgba(255, 255, 255, 0.58), transparent 62%),
+    radial-gradient(80% 95% at 100% 100%, rgba(255, 231, 211, 0.23), transparent 58%),
+    rgba(255, 252, 247, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+    0 38px 110px rgba(30, 24, 19, 0.25),
+    0 8px 24px rgba(30, 24, 19, 0.1);
+  backdrop-filter: blur(34px) saturate(158%);
+  -webkit-backdrop-filter: blur(34px) saturate(158%);
+  animation: school-glass-appear 420ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  transform-origin: center;
+}
+
+.modal-school-meals::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0 12% auto;
+  height: 1px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.98), transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.modal-school-meals > .modal-header {
+  position: relative;
+  z-index: 1;
+  min-height: 82px;
+  padding: 17px clamp(20px, 3vw, 38px);
+  border-bottom: 1px solid rgba(112, 87, 68, 0.1);
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0.42), rgba(255, 249, 243, 0.16));
+  backdrop-filter: blur(26px) saturate(155%);
+  -webkit-backdrop-filter: blur(26px) saturate(155%);
+}
+
+.modal-school-meals > .modal-header h2 {
+  font-size: clamp(21px, 2.3vw, 29px);
+  letter-spacing: -0.045em;
+}
+
+.modal-school-meals .school-meal-tool {
+  min-height: 0;
+  overflow: auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-content: start;
+  gap: clamp(12px, 1.6vw, 22px);
+  padding: clamp(18px, 2.7vw, 36px);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(112, 87, 68, 0.25) transparent;
+}
+
+.modal-school-meals .school-meal-tool:not(:has(.school-selected)) {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  padding-inline: clamp(20px, 8vw, 120px);
+}
+
+.modal-school-meals .school-meal-tool:not(:has(.school-selected)) > * {
+  width: min(100%, 880px);
+}
+
+.modal-school-meals .school-tool-intro {
+  min-height: 104px;
+  align-items: center;
+  gap: 18px;
+  padding: 23px 26px;
+  border-color: rgba(255, 255, 255, 0.8);
+  border-radius: 22px;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.42), rgba(255, 247, 239, 0.22));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 14px 32px rgba(82, 56, 36, 0.055);
+}
+
+.modal-school-meals .school-tool-icon {
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(229, 92, 53, 0.16);
+  border-radius: 17px;
+  background: linear-gradient(145deg, #fff9f3, #ffe3d5);
+  box-shadow: inset 0 1px 0 #fff, 0 7px 16px rgba(179, 88, 54, 0.12);
+}
+
+.modal-school-meals .school-tool-intro strong {
+  font-size: clamp(18px, 2vw, 23px);
+  letter-spacing: -0.035em;
+}
+
+.modal-school-meals .school-tool-intro p {
+  font-size: 15px;
+}
+
+.modal-school-meals .meal-tool-form {
+  gap: 10px;
+  padding: clamp(20px, 2.5vw, 30px);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 12px 30px rgba(76, 58, 42, 0.045);
+}
+
+.modal-school-meals .meal-tool-inputs {
+  gap: 10px;
+}
+
+.modal-school-meals .meal-tool input {
+  min-height: 54px;
+  padding: 0 16px;
+  border: 1px solid rgba(91, 73, 58, 0.16);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.82);
+  font-size: 16px;
+  box-shadow: inset 0 1px 2px rgba(60, 44, 30, 0.035);
+}
+
+.modal-school-meals .meal-tool button.meal-tool-primary {
+  min-height: 54px;
+  gap: 9px;
+  padding-inline: 24px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #ef704e, #d84c30);
+  box-shadow: 0 9px 18px rgba(190, 73, 43, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 220ms cubic-bezier(0.2, 0.9, 0.25, 1), box-shadow 220ms ease;
+}
+
+.modal-school-meals .meal-tool button.meal-tool-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 24px rgba(190, 73, 43, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.modal-school-meals .school-results {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.modal-school-meals .school-results button {
+  min-height: 70px !important;
+  justify-content: center;
+  padding: 13px 17px !important;
+  border-radius: 16px !important;
+}
+
+.modal-school-meals .school-results button strong {
+  font-size: 15px;
+}
+
+.modal-school-meals .school-selected {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 12px 22px;
+  padding: clamp(16px, 2vw, 24px) clamp(18px, 2.4vw, 30px);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  border-radius: 22px;
+  background:
+    radial-gradient(140% 190% at 0% 0%, rgba(255, 255, 255, 0.5), transparent 54%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.4), rgba(255, 246, 236, 0.22));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 28px rgba(76, 58, 42, 0.06);
+}
+
+.modal-school-meals .school-selected-name strong {
+  font-size: clamp(18px, 2vw, 24px);
+  letter-spacing: -0.035em;
+}
+
+.modal-school-meals .school-selected-name small {
+  font-size: 13px;
+}
+
+.modal-school-meals .school-change,
+.modal-school-meals .school-date-tools button {
+  min-height: 44px !important;
+  border-color: rgba(91, 73, 58, 0.16) !important;
+  border-radius: 13px !important;
+  background: rgba(255, 255, 255, 0.66) !important;
+  color: var(--ink) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+.modal-school-meals .school-date-tools {
+  gap: 7px;
+  padding: 4px;
+  border: 1px solid rgba(91, 73, 58, 0.11);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.modal-school-meals .school-date-tools button {
+  display: inline-flex;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-inline: 12px !important;
+  font-weight: 700;
+}
+
+.modal-school-meals .school-date-tools button:focus-visible,
+.modal-school-meals .school-change:focus-visible,
+.modal-school-meals .school-results button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ring) 70%, white);
+  outline-offset: 2px;
+}
+
+.modal-school-meals .school-date-tools input {
+  width: 158px;
+  min-height: 44px !important;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  font-weight: 700;
+}
+
+.school-meal-tool:has(.school-selected):has(.school-meal) {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+
+.school-meal-tool:has(.school-selected):has(.school-meal) > .school-selected {
+  grid-row: 1;
+}
+
+.modal-school-meals .school-meal {
+  grid-row: 2;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  padding: clamp(18px, 2.2vw, 28px);
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  border-radius: 24px;
+  background:
+    radial-gradient(100% 70% at 10% 0%, rgba(255, 255, 255, 0.66), transparent 72%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.46), rgba(255, 248, 241, 0.34));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.4),
+    0 18px 38px rgba(76, 58, 42, 0.085);
+  animation: school-card-appear 360ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+.modal-school-meals .school-meal:only-of-type {
+  grid-column: 1 / -1;
+}
+
+.modal-school-meals .school-meal h3 {
+  align-items: center;
+  margin-bottom: 18px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(112, 87, 68, 0.12);
+  font-size: clamp(22px, 2vw, 28px);
+  letter-spacing: -0.04em;
+}
+
+.school-meal-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.school-meal-title svg {
+  width: 36px;
+  height: 36px;
+  padding: 9px;
+  border: 1px solid rgba(229, 92, 53, 0.14);
+  border-radius: 12px;
+  color: var(--accent);
+  background: rgba(255, 241, 232, 0.9);
+  box-shadow: inset 0 1px 0 white;
+}
+
+.modal-school-meals .school-meal h3 small {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.modal-school-meals .school-meal ul {
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  gap: 9px;
+}
+
+.modal-school-meals .school-meal li {
+  min-height: 44px;
+  align-content: center;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 3px 9px rgba(66, 47, 30, 0.025);
+}
+
+.modal-school-meals .school-meal li strong {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.modal-school-meals .school-meal li small {
+  font-size: 12px;
+}
+
+.modal-school-meals .school-meal > p {
+  margin-top: 18px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(112, 87, 68, 0.1);
+  font-size: 13px;
+}
+
+.modal-school-meals .school-sources {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  min-height: 44px;
+  padding-top: 10px;
+}
+
+.modal-school-meals .school-loading,
+.modal-school-meals .meal-tool-status,
+.modal-school-meals .school-meal-tool > [role="status"] {
+  grid-column: 1 / -1;
+  align-self: center;
+  justify-self: stretch;
+  padding: 18px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.52);
+  font-size: 15px;
+}
+
+@keyframes school-glass-appear {
+  from { opacity: 0; transform: scale(0.955); filter: blur(5px); }
+  to { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+@keyframes school-card-appear {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+:root[data-theme="dark"] .modal-school-meals {
+  border-color: rgba(255, 255, 255, 0.2);
+  background:
+    radial-gradient(100% 90% at 0% 0%, rgba(255, 255, 255, 0.09), transparent 62%),
+    radial-gradient(90% 90% at 100% 100%, rgba(178, 107, 71, 0.13), transparent 62%),
+    rgba(27, 27, 30, 0.82);
+}
+
+:root[data-theme="dark"] .modal-school-meals > .modal-header,
+:root[data-theme="dark"] .modal-school-meals .school-tool-intro,
+:root[data-theme="dark"] .modal-school-meals .meal-tool-form,
+:root[data-theme="dark"] .modal-school-meals .school-selected,
+:root[data-theme="dark"] .modal-school-meals .school-meal {
+  border-color: rgba(255, 255, 255, 0.13);
+  background: linear-gradient(135deg, rgba(54, 52, 52, 0.82), rgba(37, 35, 35, 0.72));
+}
+
+:root[data-theme="dark"] .modal-school-meals .school-meal li,
+:root[data-theme="dark"] .modal-school-meals .school-date-tools button,
+:root[data-theme="dark"] .modal-school-meals .school-change {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  background: rgba(255, 255, 255, 0.075) !important;
+  color: var(--ink) !important;
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .modal-school-meals .school-meal ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .modal-backdrop:has(.school-meal-tool) {
+    padding: 9px;
+  }
+
+  .modal-school-meals {
+    width: calc(100vw - 18px);
+    height: calc(100dvh - 18px);
+    border-radius: 23px;
+  }
+
+  .modal-school-meals > .modal-header {
+    min-height: 72px;
+    padding: 13px 17px;
+  }
+
+  .modal-school-meals .school-meal-tool {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .modal-school-meals .school-meal-tool:not(:has(.school-selected)) {
+    align-content: start;
+    justify-items: stretch;
+    padding: 16px;
+  }
+
+  .modal-school-meals .school-results {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-school-meals .school-selected {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .modal-school-meals .school-selected-name {
+    grid-column: 1 / -1;
+  }
+
+  .modal-school-meals .school-date-tools {
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .modal-school-meals .school-date-tools input {
+    flex: 1 1 auto;
+    width: 0;
+    min-width: 115px;
+  }
+
+  .school-meal-tool:has(.school-selected):has(.school-meal) {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    overflow: auto;
+  }
+
+  .modal-school-meals .school-meal {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 280px;
+    padding: 17px;
+  }
+
+  .modal-school-meals .school-meal:only-of-type {
+    grid-column: 1;
+  }
+
+  .modal-school-meals .school-meal ul {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-school-meals .school-sources {
+    grid-column: 1;
+    grid-row: auto;
+    flex-wrap: wrap;
+    gap: 9px 14px;
+  }
+
+  .modal-school-meals .school-sources > span {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-school-meals,
+  .modal-school-meals .school-meal {
+    animation: none !important;
+  }
+}
+
+/* Compact account popover with clearly labeled provider states. */
+.account-details {
+  position: relative;
+}
+
+.account-menu {
+  position: absolute;
+  z-index: 80;
+  top: calc(100% + 13px);
+  right: 0;
+  display: grid;
+  width: min(360px, calc(100vw - 28px));
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  border-radius: 21px;
+  background: rgba(255, 253, 250, 0.98) !important;
+  box-shadow: 0 20px 55px rgba(32, 25, 19, 0.19), inset 0 1px 0 #fff;
+  backdrop-filter: blur(30px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(155%) !important;
+  animation: account-menu-appear 210ms cubic-bezier(0.2, 0.85, 0.25, 1) both;
+}
+
+.account-menu-heading,
+.account-session-copy {
+  display: grid;
+  gap: 3px;
+}
+
+.account-menu-heading {
+  padding: 3px 4px 7px;
+}
+
+.account-menu-heading strong,
+.account-session-copy strong {
+  font-size: 14px;
+}
+
+.account-menu-heading span,
+.account-session-copy small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-social-list {
+  display: grid;
+  gap: 7px;
+}
+
+.account-menu .account-social-button,
+.account-menu > a,
+.account-social-session > button {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  gap: 11px;
+  padding: 7px 11px;
+  border: 1px solid rgba(74, 60, 48, 0.12);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 650;
+  transition: transform 190ms cubic-bezier(0.2, 0.85, 0.25, 1), border-color 190ms ease, box-shadow 190ms ease, background-color 190ms ease;
+}
+
+.account-menu .account-social-button:not(:disabled):hover,
+.account-menu > a:hover,
+.account-social-session > button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(226, 98, 61, 0.3);
+  background: #fff;
+  box-shadow: 0 6px 14px rgba(63, 45, 30, 0.08);
+}
+
+.account-menu .account-social-button:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+  color: color-mix(in srgb, var(--ink) 86%, var(--muted));
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.account-menu .account-social-button:focus-visible,
+.account-menu > a:focus-visible,
+.account-social-session > button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ring) 72%, white);
+  outline-offset: 2px;
+}
+
+.account-social-button small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.auth-provider-mark,
+.account-session-mark {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  place-items: center;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 850;
+}
+
+.auth-provider-mark.auth-g {
+  border: 1px solid #ececec;
+  background: conic-gradient(from -42deg, #4285f4 0 28%, #34a853 28% 49%, #fbbc05 49% 69%, #ea4335 69% 84%, #4285f4 84% 100%);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.auth-provider-mark.auth-n {
+  border: 1px solid #03b65b;
+  border-radius: 7px;
+  background: #03c75a;
+  color: white;
+}
+
+.auth-provider-mark.auth-k {
+  border-radius: 50%;
+  background: #fee500;
+  color: #191919;
+}
+
+.account-auth-note,
+.account-auth-message {
+  margin: 3px 3px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.account-auth-message {
+  color: #a13423;
+}
+
+.account-menu-divider {
+  height: 1px;
+  margin-block: 3px;
+  background: rgba(74, 60, 48, 0.1);
+}
+
+.account-social-session {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 9px 10px;
+  padding: 4px 2px 10px;
+}
+
+.account-session-mark {
+  grid-row: span 2;
+  border: 1px solid rgba(226, 98, 61, 0.18);
+  background: rgba(226, 98, 61, 0.1);
+  color: var(--accent);
+}
+
+.account-social-session > button {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
+@keyframes account-menu-appear {
+  from { opacity: 0; transform: scale(0.975); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+:root[data-theme="dark"] .account-menu {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(33, 32, 33, 0.98) !important;
+}
+
+:root[data-theme="dark"] .account-menu .account-social-button,
+:root[data-theme="dark"] .account-menu > a,
+:root[data-theme="dark"] .account-social-session > button {
+  border-color: rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .account-menu .account-social-button:disabled {
+  background: rgba(47, 46, 48, 0.98);
+}
+
+@media (max-height: 780px) and (min-width: 761px) {
+  .modal-school-meals .school-meal-tool {
+    gap: 13px;
+    padding-block: 16px;
+  }
+
+  .modal-school-meals .school-selected {
+    padding-block: 13px;
+  }
+
+  .modal-school-meals .school-meal {
+    padding-block: 17px;
+  }
+
+  .modal-school-meals .school-meal h3 {
+    margin-bottom: 11px;
+    padding-bottom: 10px;
+  }
+
+  .modal-school-meals .school-meal li {
+    min-height: 40px;
+    padding-block: 7px;
+  }
+
+  .modal-school-meals .school-sources {
+    min-height: 38px;
+    padding-top: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-menu {
+    animation: none !important;
+  }
+}
+
+/* Keep the school header readable and let the meal list use the dialog scroll. */
+@media (max-width: 760px) {
+  .modal-school-meals .school-meal-tool {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .modal-school-meals .school-meal-tool::-webkit-scrollbar {
+    display: none;
+  }
+
+  .modal-school-meals .school-selected {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-areas: "school change" "date date";
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    flex: 0 0 auto;
+  }
+
+  .modal-school-meals .school-selected-name {
+    grid-area: school;
+    grid-column: auto !important;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .modal-school-meals .school-selected-name strong,
+  .modal-school-meals .school-selected-name small {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .modal-school-meals .school-selected-name strong {
+    font-size: clamp(17px, 4.5vw, 21px);
+    line-height: 1.3;
+  }
+
+  .modal-school-meals .school-change {
+    grid-area: change;
+    justify-self: end;
+    white-space: nowrap;
+  }
+
+  .modal-school-meals .school-date-tools {
+    grid-area: date;
+    display: grid !important;
+    grid-template-columns: 36px minmax(128px, 1fr) 52px 36px;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+    padding: 3px;
+  }
+
+  .modal-school-meals .school-date-tools button {
+    min-width: 36px;
+    padding-inline: 5px !important;
+    white-space: nowrap;
+  }
+
+  .modal-school-meals .school-date-tools button:nth-of-type(2) {
+    justify-content: center;
+    gap: 3px;
+    font-size: 12px;
+  }
+
+  .modal-school-meals .school-date-tools input {
+    width: 100%;
+    min-width: 0 !important;
+    padding-inline: 6px;
+    font-size: 14px;
+  }
+
+  .school-meal-tool:has(.school-selected):has(.school-meal) {
+    overflow-y: auto;
+    overflow-x: hidden;
+    grid-template-rows: none;
+  }
+
+  .modal-school-meals .school-meal {
+    min-height: 0 !important;
+    flex: 0 0 auto;
+    overflow: visible !important;
+  }
+
+  .modal-school-meals .school-meal ul {
+    flex: 0 0 auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .modal-school-meals .school-meal li {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .modal-school-meals .school-sources {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 359px) {
+  .modal-school-meals .school-meal ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .modal-school-meals .school-date-tools {
+    grid-template-columns: 32px minmax(0, 1fr) 36px 32px;
+    gap: 3px;
+  }
+
+  .modal-school-meals .school-date-tools button:nth-of-type(2) {
+    font-size: 0;
+  }
+
+  .modal-school-meals .school-date-tools button:nth-of-type(2) svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+/* Keep the recommendation editor compact on phones; edit it in a focused sheet. */
+.mobile-pick-quick { display: none; }
+.pick-condition-sheet {
+  width: min(560px, calc(100% - 32px));
+  max-width: none;
+  max-height: min(760px, calc(100dvh - 32px));
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line));
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 90px #0004;
+}
+.pick-condition-sheet::backdrop { background: #17130fb3; backdrop-filter: blur(5px); }
+.pick-condition-form { display: grid; gap: 18px; padding: 22px; }
+.pick-condition-form > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pick-condition-form h2 { margin: 0; font-size: 22px; letter-spacing: -.04em; }
+.pick-condition-close { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface-2); color: var(--ink); }
+.pick-condition-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pick-condition-fields label { display: grid; gap: 7px; font-size: 13px; font-weight: 750; }
+.pick-condition-fields select { width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--ink); font: inherit; font-size: 16px; }
+.pick-condition-switches { display: flex; flex-wrap: wrap; gap: 9px; }
+.pick-condition-switches label { display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); font-size: 13px; font-weight: 700; }
+.pick-condition-switches input { width: 17px; height: 17px; accent-color: var(--accent); }
+.pick-condition-form > footer { display: flex; justify-content: space-between; gap: 10px; padding-top: 5px; }
+.pick-condition-reset { min-height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--ink); font-weight: 750; }
+.pick-condition-apply { min-height: 46px; padding-inline: 15px; }
+@media (max-width: 760px) {
+  .app-shell > main:has(.pick-section) .filter-editor { display: none !important; }
+  .app-shell > main:has(.pick-section) .mobile-pick-quick { display: grid; gap: 7px; padding: 13px; border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--line)); border-radius: 16px; background: color-mix(in srgb, var(--surface) 94%, transparent); }
+  .mobile-pick-quick h2 { margin: 0; font-size: 15px; }
+  .mobile-pick-quick p { display: -webkit-box; margin: 0; overflow: hidden; color: var(--muted); font-size: 12px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .mobile-pick-actions { display: grid; grid-template-columns: 1fr 1.15fr; gap: 8px; }
+  .mobile-pick-actions > button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 6px 9px; border-radius: 11px; font-size: 12px; font-weight: 750; }
+  .mobile-pick-actions .mobile-edit-conditions { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); }
+  .mobile-pick-actions .spin-button { min-width: 0; }
+  .pick-condition-sheet { position: fixed; inset: auto 0 0; width: 100%; max-height: min(84dvh, 760px); margin: auto 0 0; border-radius: 22px 22px 0 0; }
+  .pick-condition-form { gap: 15px; padding: 20px 16px max(14px, env(safe-area-inset-bottom)); }
+  .pick-condition-form > header { padding-top: 6px; }
+  .pick-condition-form h2 { font-size: 20px; }
+  .pick-condition-fields { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .pick-condition-fields select { min-height: 46px; }
+  .pick-condition-switches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pick-condition-switches label { justify-content: center; min-width: 0; padding: 0 7px; font-size: 12px; }
+  .pick-condition-form > footer { position: sticky; bottom: 0; padding-top: 10px; background: var(--surface); }
+  .pick-condition-apply { flex: 1; justify-content: center; font-size: 12px; }
+}
+@media (max-width: 359px) {
+  .pick-condition-switches { grid-template-columns: minmax(0, 1fr); }
+}
