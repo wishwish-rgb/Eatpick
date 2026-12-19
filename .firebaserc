@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "washingshi-1c721"
+  },
+  "targets": {
+    "washingshi-1c721": {
+      "hosting": {
+        "eatpick": [
+          "eatpick-app-c2d17"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
